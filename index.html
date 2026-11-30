@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yuxuan Geng (耿宇轩) · Voice AI Evaluation, Statistical Attribution &amp; Data Science</title>
+  <meta name="description" content="Yuxuan Geng (耿宇轩) — Master of Data Science at Monash University. Researching voice-agent tool-calling evaluation, statistical error attribution, edge-cloud hybrid routing, and large-scale PySpark data systems.">
+  <meta property="og:title" content="Yuxuan Geng (耿宇轩) · Voice AI Evaluation &amp; Data Science">
+  <meta property="og:description" content="Master of Data Science @ Monash University · Sole-author research on spoken-style prompt sensitivity in voice agents, ASR-LLM cascade attribution, and PySpark data engineering.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yuxuan.is-a.dev/">
+  <link rel="canonical" href="https://yuxuan.is-a.dev/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --surface-muted: #F3F1EC;
+      --surface-code: #F6F4EF;
+      --border: #E5E2DC;
+      --border-strong: #D2CEC5;
+      --ink: #191918;
+      --ink-secondary: #53514C;
+      --ink-muted: #7C7972;
+      --accent: #8C2D19;
+      --accent-soft: #F9ECE8;
+
+      --sage-bg: #EDF3EC;
+      --sage-ink: #2B5B30;
+      --crimson-bg: #FDEBEC;
+      --crimson-ink: #9A2B29;
+      --ochre-bg: #FBF3DB;
+      --ochre-ink: #875A08;
+      --slate-bg: #ECF2F8;
+      --slate-ink: #1F5782;
+
+      --font-serif: 'Newsreader', 'Songti SC', 'Noto Serif SC', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      --font-mono: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+
+      --max-w: 1060px;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      background-image: radial-gradient(circle at 18% 0%, rgba(140, 45, 25, 0.035), transparent 44%);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15.5px;
+      line-height: 1.65;
+      font-feature-settings: "cv02", "cv03", "cv04";
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Bilingual display switching */
+    html[data-lang="en"] [lang-zh] { display: none !important; }
+    html[data-lang="zh"] [lang-en] { display: none !important; }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+    }
+
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.86em;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.84em;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--ink);
+    }
+
+    /* Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 249, 246, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: var(--ink);
+      color: var(--bg);
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-cn {
+      color: var(--ink-muted);
+      font-weight: 400;
+      font-size: 0.88rem;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--surface);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px 88px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 64px 0 56px;
+      display: grid;
+      grid-template-columns: 1.38fr 1fr;
+      gap: 44px;
+      align-items: start;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .hero h1 {
+      margin: 0 0 16px;
+      font-family: var(--font-serif);
+      font-size: clamp(2.35rem, 4vw, 3.15rem);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.028em;
+      text-wrap: balance;
+    }
+
+    .hero h1 .cn-name {
+      font-size: 0.56em;
+      font-weight: 400;
+      color: var(--ink-secondary);
+      margin-left: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-lead {
+      margin: 0 0 14px;
+      font-size: 1.04rem;
+      color: var(--ink);
+      max-width: 62ch;
+      line-height: 1.62;
+    }
+
+    .hero-sub {
+      margin: 0 0 26px;
+      font-size: 0.94rem;
+      color: var(--ink-secondary);
+      max-width: 62ch;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .btn:hover {
+      border-color: var(--ink);
+      background: var(--surface-muted);
+    }
+
+    .btn:active {
+      transform: scale(0.985);
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--surface);
+      border-color: var(--ink);
+    }
+
+    .btn-primary:hover {
+      background: #302F2D;
+      border-color: #302F2D;
+      color: var(--surface);
+    }
+
+    .btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .contact-meta {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+      font-size: 0.83rem;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+    }
+
+    .contact-meta a {
+      border-bottom: 1px solid var(--border-strong);
+      color: var(--ink-secondary);
+    }
+
+    .contact-meta a:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Right Hero Ledger */
+    .ledger-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+    }
+
+    .ledger-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    .ledger-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .ledger-item {
+      display: grid;
+      grid-template-columns: 98px 1fr;
+      gap: 14px;
+      align-items: baseline;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ledger-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .ledger-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 1.08rem;
+      font-weight: 500;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .ledger-desc {
+      font-size: 0.84rem;
+      line-height: 1.48;
+      color: var(--ink-secondary);
+    }
+
+    /* Section Headers */
+    .section {
+      padding: 58px 0 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 26px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .section-idx {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .section h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.72rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .section-note {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+    }
+
+    /* Badges */
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .badge-ochre { background: var(--ochre-bg); color: var(--ochre-ink); }
+    .badge-slate { background: var(--slate-bg); color: var(--slate-ink); }
+    .badge-sage { background: var(--sage-bg); color: var(--sage-ink); }
+    .badge-crimson { background: var(--crimson-bg); color: var(--crimson-ink); }
+
+    /* Featured Paper Showcase */
+    .paper-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 30px 32px;
+    }
+
+    .paper-title {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 1.46rem;
+      font-weight: 500;
+      line-height: 1.28;
+      letter-spacing: -0.015em;
+      text-wrap: pretty;
+    }
+
+    .paper-authors {
+      margin: 0 0 18px;
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+    }
+
+    .paper-authors strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .paper-summary {
+      margin: 0 0 22px;
+      color: var(--ink-secondary);
+      font-size: 0.94rem;
+      max-width: 78ch;
+    }
+
+    /* Visual Evidence Split inside Paper Card */
+    .evidence-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.12fr;
+      gap: 20px;
+      margin: 22px 0 24px;
+    }
+
+    .evidence-panel {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 18px 20px;
+    }
+
+    .panel-caption {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .trace-utterance {
+      font-size: 0.85rem;
+      padding: 8px 11px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+
+    .trace-box {
+      padding: 10px 12px;
+      border-radius: 5px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 9px;
+      font-size: 0.83rem;
+    }
+
+    .trace-box:last-child {
+      margin-bottom: 0;
+    }
+
+    .trace-box.fail {
+      border-left: 3px solid var(--crimson-ink);
+    }
+
+    .trace-box.pass {
+      border-left: 3px solid var(--sage-ink);
+    }
+
+    .trace-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .trace-prompt {
+      font-family: var(--font-mono);
+      font-weight: 500;
+      font-size: 0.78rem;
+      color: var(--ink);
+    }
+
+    .trace-line {
+      color: var(--ink-secondary);
+      line-height: 1.45;
+      margin: 2px 0;
+    }
+
+    /* Bar Chart inside Right Panel */
+    .bar-group {
+      display: grid;
+      gap: 11px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 118px 1fr 112px;
+      gap: 10px;
+      align-items: center;
+      font-size: 0.8rem;
+    }
+
+    .bar-label {
+      font-family: var(--font-mono);
+      color: var(--ink-secondary);
+      font-size: 0.76rem;
+    }
+
+    .bar-track {
+      height: 9px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 2px;
+    }
+
+    .bar-fill.high { background: var(--crimson-ink); }
+    .bar-fill.mid { background: #C27B2B; }
+    .bar-fill.low { background: var(--sage-ink); }
+
+    .bar-val {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      font-size: 0.76rem;
+      color: var(--ink);
+    }
+
+    .chart-footnote {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    /* Findings List */
+    .findings-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 26px;
+      margin: 0 0 22px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .findings-grid li {
+      font-size: 0.89rem;
+      color: var(--ink-secondary);
+      line-height: 1.58;
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .findings-grid li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 5px;
+      height: 5px;
+      border-radius: 1px;
+      background: var(--accent);
+    }
+
+    .findings-grid li strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .paper-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .bibtex-drawer {
+      display: none;
+      margin-top: 14px;
+      background: var(--surface-code);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      position: relative;
+    }
+
+    .bibtex-drawer.open {
+      display: block;
+    }
+
+    .bibtex-drawer pre {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.77rem;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+      overflow-x: auto;
+    }
+
+    .copy-bib-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 4px 9px;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    /* Engineering Projects */
+    .project-stack {
+      display: grid;
+      gap: 20px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 26px 28px;
+      transition: border-color 200ms ease, box-shadow 200ms ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 2px 10px rgba(25, 25, 24, 0.03);
+    }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .project-card h3 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.28rem;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+    }
+
+    .project-date {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .tech-line {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .project-bullets {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 8px;
+      color: var(--ink-secondary);
+      font-size: 0.9rem;
+    }
+
+    .project-bullets strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Compact Routing Table */
+    .mini-table-wrap {
+      margin: 18px 0 14px;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+    }
+
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.81rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mini-table th, .mini-table td {
+      padding: 8px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mini-table th {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      background: var(--surface-muted);
+      font-weight: 500;
+    }
+
+    .mini-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .mini-table tr.highlight-row td {
+      background: var(--sage-bg);
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .project-grid-2 {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 20px;
+    }
+
+    /* Education & Skills Split */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 28px;
+    }
+
+    .edu-card, .skills-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px 26px;
+    }
+
+    .edu-item {
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .edu-item:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: none;
+    }
+
+    .edu-school {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: var(--ink);
+    }
+
+    .edu-degree {
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      margin-top: 3px;
+    }
+
+    .edu-meta {
+      margin-top: 7px;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .skill-group {
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .skill-group:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: none;
+    }
+
+    .skill-label {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .skill-items {
+      font-size: 0.87rem;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+    }
+
+    footer a {
+      color: var(--ink-secondary);
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    footer a:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Subtle Entry Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 520ms cubic-bezier(0.16, 1, 0.3, 1), transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 880px) {
+      .hero,
+      .evidence-grid,
+      .findings-grid,
+      .project-grid-2,
+      .bottom-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 42px 0 40px;
+        gap: 28px;
+      }
+
+      .paper-card, .project-card {
+        padding: 22px 20px;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .nav-links {
+        display: none;
+      }
+
+      .bar-row {
+        grid-template-columns: 96px 1fr 98px;
+      }
+
+      .ledger-item {
+        grid-template-columns: 86px 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#" class="brand" aria-label="Yuxuan Geng Home">
+        <span class="brand-mark">YG</span>
+        <span>Yuxuan Geng</span>
+        <span class="brand-cn">耿宇轩</span>
+      </a>
+
+      <div class="nav-group">
+        <nav class="nav-links" aria-label="Primary sections">
+          <a href="#research"><span lang-en>Research</span><span lang-zh>研究成果</span></a>
+          <a href="#projects"><span lang-en>Projects</span><span lang-zh>工程项目</span></a>
+          <a href="#education"><span lang-en>Education</span><span lang-zh>教育与技能</span></a>
+        </nav>
+
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" id="btn-en" aria-pressed="true" onclick="setLang('en')">EN</button>
+          <button type="button" class="lang-btn" id="btn-zh" aria-pressed="false" onclick="setLang('zh')">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Hero Section -->
+    <section class="hero reveal visible">
+      <div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span lang-en>Master of Data Science · Monash University</span>
+          <span lang-zh>莫纳什大学 · 数据科学硕士（2027 届）</span>
+        </div>
+
+        <h1>
+          Yuxuan Geng <span class="cn-name">耿宇轩</span>
+        </h1>
+
+        <p class="hero-lead" lang-en>
+          Graduate student in the Faculty of Information Technology at <strong>Monash University</strong> (Feb 2025 – May 2027), working on <strong>voice-agent evaluation, LLM tool-calling reliability, statistical error attribution, and large-scale data engineering</strong>.
+        </p>
+        <p class="hero-lead" lang-zh>
+          <strong>莫纳什大学（Monash University，QS #31）</strong>信息技术学院数据科学硕士在读（2025.02 – 2027.05，全英文授课），研究与工程方向聚焦于<strong>语音智能体（Voice Agent）工具调用评测、多模态模型失效归因、端云置信度混合路由及大规模 PySpark 数据工程</strong>。
+        </p>
+
+        <p class="hero-sub" lang-en>
+          I design controlled counterfactual ablations, pre-specified statistical protocols, and human-audited benchmarks that isolate why multimodal and cascaded systems fail—and turn those diagnoses into measurable routing, decoding, and execution-plan improvements.
+        </p>
+        <p class="hero-sub" lang-zh>
+          擅长通过预注册统计检验、控制变量消融与盲审人工校准定位嘈杂场景下的模型真实失效根因，并将诊断结果转化为可量化的解码优化、混合路由策略与分布式计算性能收益。
+        </p>
+
+        <div class="action-row">
+          <a class="btn btn-primary" href="/papers/All_Talk_No_Action_Preprint.pdf" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span lang-en>Read Latest Preprint (PDF)</span>
+            <span lang-zh>阅读最新研究论文 (PDF)</span>
+          </a>
+          <a class="btn" href="/papers/Voice_Agent_Eval_Technical_Report.pdf" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 16V12"/><path d="M12 16V8"/><path d="M17 16v-5"/></svg>
+            <span lang-en>Cascade &amp; Router Report</span>
+            <span lang-zh>级联与混合路由技术报告</span>
+          </a>
+          <a class="btn" href="https://github.com/ygen0018-sketch" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            <span>GitHub</span>
+          </a>
+        </div>
+
+        <div class="contact-meta">
+          <span>Academic: <a href="mailto:ygen0016@student.monash.edu">ygen0016@student.monash.edu</a></span>
+          <span>General: <a href="mailto:ygen0018@gmail.com">ygen0018@gmail.com</a></span>
+        </div>
+      </div>
+
+      <!-- Right Ledger -->
+      <aside class="ledger-card" aria-label="Empirical highlights">
+        <div class="ledger-header">
+          <span lang-en>Empirical Scope</span>
+          <span lang-zh>核心实证规模</span>
+          <span>2025 – 2026</span>
+        </div>
+        <div class="ledger-list">
+          <div class="ledger-item">
+            <div class="ledger-num">8,464</div>
+            <div class="ledger-desc" lang-en>Scored native-API voice-agent responses across 5 systems + open-weights reference on SpeechFCEval</div>
+            <div class="ledger-desc" lang-zh>条原生 API 首轮语音智能体评测记录（覆盖 5 套商用/级联系统与开源权重参照）</div>
+          </div>
+          <div class="ledger-item">
+            <div class="ledger-num">9.9–14.5%</div>
+            <div class="ledger-desc" lang-en>Human-audit-calibrated unexecuted tool promises induced by spoken-style prompts (vs. 0.4% unstyled)</div>
+            <div class="ledger-desc" lang-zh>双人独立盲审校准后的口语风格提示词诱发“光说不做”比例（去风格后降至 0.4%）</div>
+          </div>
+          <div class="ledger-item">
+            <div class="ledger-num">91% → 96%</div>
+            <div class="ledger-desc" lang-en>Out-of-fold accuracy via word-level Whisper confidence routing at 34% cloud offload (−66% Gemini cost)</div>
+            <div class="ledger-desc" lang-zh>基于词级置信度门控仅将 34% 音频路由上云，样本外准确率提至 96%、云端费用降 66%</div>
+          </div>
+          <div class="ledger-item">
+            <div class="ledger-num">83.87M</div>
+            <div class="ledger-desc" lang-en>Melbourne sensor &amp; traffic records (8.6 GB) processed in PySpark with 1.9× physical-plan speedup</div>
+            <div class="ledger-desc" lang-zh>条墨尔本传感与交通流记录（8.6 GB）PySpark 清洗融合，物理执行计划调优提速 1.9 倍</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Section 01: Featured Research -->
+    <section id="research" class="section reveal">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="section-idx">01</span>
+          <h2 lang-en>Selected Research</h2>
+          <h2 lang-zh>代表性研究成果</h2>
+        </div>
+        <span class="section-note" lang-en>Sole-Author Empirical Study · Nov 2026</span>
+        <span class="section-note" lang-zh>独立一作实证研究 · 2026.11</span>
+      </div>
+
+      <article class="paper-card">
+        <div class="badge-row">
+          <span class="badge badge-ochre" lang-en>PREPRINT · NOV 2026</span>
+          <span class="badge badge-ochre" lang-zh>研究预印本 · 2026.11</span>
+          <span class="badge badge-slate">Voice Agents</span>
+          <span class="badge badge-slate">Function Calling</span>
+          <span class="badge badge-slate">Dual-Human Blind Audit (N=192)</span>
+        </div>
+
+        <h3 class="paper-title">
+          All Talk, No Action: A Case Study of Spoken-Style Prompts and Unexecuted Tool Calls in Voice-Agent Evaluation
+        </h3>
+
+        <p class="paper-authors">
+          <strong>Yuxuan Geng</strong> · Monash University (<span class="mono">ygen0016@student.monash.edu</span>)
+        </p>
+
+        <p class="paper-summary" lang-en>
+          Production voice agents must invoke structured tools while answering in brief, TTS-friendly prose—yet spoken function-calling benchmarks almost exclusively test bare tool instructions and report aggregate accuracy. Across <strong>250 stratified SpeechFCEval items</strong> (ACEBench real Mandarin, SmartInteract device commands, BFCL English) under <strong>text, clean 16 kHz audio, and 0 dB street-babble noise</strong>, we evaluate three end-to-end audio LLMs (<code>qwen3.8-omni-flash</code>, <code>gpt-audio-mini-2025-12-15</code>, <code>gemini-3.8-flash</code>), two ASR+LLM cascades (<code>Whisper-small</code> / <code>GLM-ASR-2512</code> + <code>deepseek-flash</code>), and open-weights <code>Fun-Audio-Chat-8B</code>.
+        </p>
+        <p class="paper-summary" lang-zh>
+          真实部署的语音助手既要准确发起工具调用，又必须按开发者指南要求输出简短、无 Markdown/列表的口语化回复以供 TTS 播报；但现有语音工具调用评测大多只使用极简工具指令并混报总体准确率。本研究在 <strong>SpeechFCEval 分层抽样的 250 道题目</strong>（ACEBench 真实普通话录音、SmartInteract 设备控制、BFCL 英文）及<strong>文本、16 kHz 干净语音、0 dB 街头人声嘈杂语音</strong>三类输入下，对 3 个端到端音频大模型（<code>qwen3.8-omni-flash</code>、<code>gpt-audio-mini-2025-12-15</code>、<code>gemini-3.8-flash</code>）、2 条级联链路及开源权重 <code>Fun-Audio-Chat-8B</code> 进行了配对评测（共 8,464 条计分响应）。
+        </p>
+
+        <!-- Visual Contrast + Quantitative Bars -->
+        <div class="evidence-grid">
+          <div class="evidence-panel">
+            <div class="panel-caption">
+              <span lang-en>First-Turn Silent Failure Mode</span>
+              <span lang-zh>首轮静默失效真实样本对照</span>
+              <span>SmartInteract</span>
+            </div>
+
+            <div class="trace-utterance">
+              <span class="mono" style="color:var(--ink-muted)">User:</span>
+              <span lang-en>“把音量调到20” <em>(“Set the volume to 20”)</em></span>
+              <span lang-zh>“把音量调到 20”</span>
+            </div>
+
+            <div class="trace-box fail">
+              <div class="trace-top">
+                <span class="trace-prompt">prompt = base (spoken-style TTS)</span>
+                <span class="badge badge-crimson">promise_no_action</span>
+              </div>
+              <div class="trace-line mono">tool_calls: []</div>
+              <div class="trace-line" lang-en>Reply: “Done, the volume has been set to 20.” <em>(Claimed execution, nothing ran)</em></div>
+              <div class="trace-line" lang-zh>回复：“好的，已将音量调至 20。”<em>（声称已执行，实际未发任何调用）</em></div>
+            </div>
+
+            <div class="trace-box pass">
+              <div class="trace-top">
+                <span class="trace-prompt">prompt = no_style (tool rule only)</span>
+                <span class="badge badge-sage">tool_called · strict ✓</span>
+              </div>
+              <div class="trace-line mono">tool_calls: [set_volume(volume=20)]</div>
+              <div class="trace-line" lang-en>Same model, same audio clip, style clauses removed.</div>
+              <div class="trace-line" lang-zh>同一模型、同一条音频，仅移除口语格式约束即恢复正确调用。</div>
+            </div>
+          </div>
+
+          <div class="evidence-panel">
+            <div class="panel-caption">
+              <span lang-en>qwen3.8-omni-flash · Promise-No-Action Rate (N=250/cell)</span>
+              <span lang-zh>qwen3.8-omni-flash · 光说不做比例对比 (每格 N=250)</span>
+              <span>Frozen / Cal.</span>
+            </div>
+
+            <div class="bar-group">
+              <div class="bar-row">
+                <span class="bar-label">0 dB · base</span>
+                <div class="bar-track"><div class="bar-fill high" style="width: 76%;"></div></div>
+                <span class="bar-val">15.2% (14.5%)</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">Clean · base</span>
+                <div class="bar-track"><div class="bar-fill high" style="width: 60%;"></div></div>
+                <span class="bar-val">12.0% (11.4%)</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">Text · base</span>
+                <div class="bar-track"><div class="bar-fill high" style="width: 50%;"></div></div>
+                <span class="bar-val">10.0% (9.9%)</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">0 dB · strict</span>
+                <div class="bar-track"><div class="bar-fill mid" style="width: 30%;"></div></div>
+                <span class="bar-val">6.0% (6.0%)</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">Clean · strict</span>
+                <div class="bar-track"><div class="bar-fill mid" style="width: 18%;"></div></div>
+                <span class="bar-val">3.6% (3.9%)</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">Clean · no_style</span>
+                <div class="bar-track"><div class="bar-fill low" style="width: 2.5%;"></div></div>
+                <span class="bar-val">0.4% (0.6%)</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">0 dB · no_style</span>
+                <div class="bar-track"><div class="bar-fill low" style="width: 2.5%;"></div></div>
+                <span class="bar-val">0.4% (1.1%)</span>
+              </div>
+            </div>
+
+            <div class="chart-footnote" lang-en>
+              Values show frozen automatic rate (and rate calibrated to two independent non-author human raters). Removing style cut <code>promise_no_action</code> by −11.6 pts on clean audio (Holm <em>p</em> = 5.1×10⁻⁷) and −14.8 pts at 0 dB (<em>p</em> = 2.6×10⁻¹⁰), raising strict argument accuracy +12.4 and +13.2 pts. All other tested systems stayed ≤0.8% (≤1.3% calibrated).
+            </div>
+            <div class="chart-footnote" lang-zh>
+              括号内为经两位独立非作者标注员盲审矩阵校准后的比例。移除口语风格指令在干净语音与 0 dB 噪声下分别将 <code>promise_no_action</code> 降低 11.6 点（Holm <em>p</em> = 5.1×10⁻⁷）与 14.8 点（<em>p</em> = 2.6×10⁻¹⁰），严格参数准确率同步回升 +12.4 与 +13.2 点；其余受测系统均 ≤0.8%（校准后 ≤1.3%）。
+            </div>
+          </div>
+        </div>
+
+        <ul class="findings-grid">
+          <li lang-en>
+            <strong>Taxonomy &amp; Dual-Human Blind Audit:</strong> Defined a four-way first-turn outcome protocol isolating <code>promise_no_action</code> (<em>claimed execution</em> vs. <em>commitment only</em>) from legitimate <code>clarification</code>; validated the frozen bilingual labeller via an offline blind card app with two non-author annotators (192 records; frame-weighted precision <strong>85.0% [77.1, 91.6]</strong>, recall <strong>78.5% [71.2, 86.0]</strong>; 0 of 88 statistical conclusions altered under a post-audit revised rule).
+          </li>
+          <li lang-zh>
+            <strong>首轮结果分类学与双人独立盲审校验：</strong>提出将 <code>promise_no_action</code>（细分为“谎称已完成/执行中”与“仅口头承诺”）从合理追问 <code>clarification</code> 中剥离的四分类协议；开发离线无泄漏盲标卡片应用，经两位独立非作者人工标注（192 条样本，全量加权精确率 <strong>85.0% [77.1, 91.6]</strong>、召回率 <strong>78.5% [71.2, 86.0]</strong>），修订版规则在全部 88 项统计检验上结论零翻转。
+          </li>
+
+          <li lang-en>
+            <strong>Modality-Independent Prompt Effect:</strong> About two-fifths of <code>qwen</code>’s unexecuted promises falsely reported the action as already done or underway (4.0%–5.6% of all items), and the failure persisted on reference transcripts without audio (10.0% text vs. 12.0% clean audio, McNemar <em>p</em> = 0.47), concentrating on short device commands.
+          </li>
+          <li lang-zh>
+            <strong>跨模态持续性与假报执行风险：</strong>在 <code>qwen</code> 的未执行承诺中，约五分之二直接声称操作“已完成/正在执行”（占全集 4.0%–5.6%）；且纯文本输入同样复现该失效（文本 10.0% vs 干净语音 12.0%，McNemar <em>p</em> = 0.47），单子句消融（1.2%–4.8%）均低于三句叠加的完整口语提示词。
+          </li>
+
+          <li lang-en>
+            <strong>Noise Dissociation:</strong> Adding 0 dB babble degraded strict argument accuracy across every system (−7.5 to −23.6 pts) and converted cascade uncertainty into visible clarifications (Whisper 2.8%→10.0%, GLM-ASR 1.2%→13.3%), but produced no detectable increase in <code>promise_no_action</code> (+3.2 pts, 95% CI [−1.6, 8.4]).
+          </li>
+          <li lang-zh>
+            <strong>声学噪声效应解耦：</strong>0 dB 街头人声噪声使所有系统的严格参数准确率显著下降（−7.5 至 −23.6 点），并促使级联系统转向显式追问澄清（Whisper 2.8%→10.0%，GLM-ASR 1.2%→13.3%），但未检出对 <code>promise_no_action</code> 的显著放大（+3.2 点，95% CI [−1.6, 8.4]）。
+          </li>
+
+          <li lang-en>
+            <strong>System-Specific Mitigation Side Effects &amp; Scorer Audit:</strong> Removing style hurt the Whisper cascade (−7.6 pts strict accuracy; clarifications 2.8%→8.0%), while adding an anti-promise rule doubled <code>gpt-audio-mini</code> clarifications (7.5%→15.0%) and cut tool calls (−6.8 pts). Auditing official ACEBench AST scoring also uncovered <strong>131 false positives and 18 false negatives</strong>.
+          </li>
+          <li lang-zh>
+            <strong>缓解措施的跨系统副作用与判分器漏洞审计：</strong>删去口语风格会反伤 Whisper 级联（严格准确率 −7.6 点，追问升至 8.0%），追加反承诺规则则令 <code>gpt-audio-mini</code> 过度反问翻倍（7.5%→15.0%，调用率 −6.8 点）；同时查出 ACEBench 官方判分器因宽松子串匹配与跳检造成的 <strong>131 例假阳性与 18 例假阴性</strong>。
+          </li>
+        </ul>
+
+        <div class="paper-actions">
+          <a class="btn btn-primary" href="/papers/All_Talk_No_Action_Preprint.pdf" target="_blank" rel="noopener">
+            <span lang-en>Preprint PDF (6 pages)</span>
+            <span lang-zh>正文 PDF（6 页）</span>
+          </a>
+          <a class="btn" href="/papers/All_Talk_No_Action_Supplementary.pdf" target="_blank" rel="noopener">
+            <span lang-en>Supplementary Material PDF (9 pages)</span>
+            <span lang-zh>补充材料 PDF（9 页：完整提示词、盲审明细与消融表）</span>
+          </a>
+          <button type="button" class="btn" onclick="toggleBibtex()" id="bib-toggle-btn">
+            <span lang-en>BibTeX Citation</span>
+            <span lang-zh>引用格式 (BibTeX)</span>
+          </button>
+        </div>
+
+        <div class="bibtex-drawer" id="bibtex-box">
+          <button type="button" class="copy-bib-btn" onclick="copyBibtex()" id="copy-bib-label">Copy</button>
+<pre id="bibtex-text">@unpublished{geng2026alltalk,
+  author = {Yuxuan Geng},
+  title  = {All Talk, No Action: A Case Study of Spoken-Style Prompts and Unexecuted Tool Calls in Voice-Agent Evaluation},
+  note   = {Preprint},
+  month  = nov,
+  year   = {2026},
+  url    = {https://yuxuan.is-a.dev/papers/All_Talk_No_Action_Preprint.pdf}
+}</pre>
+        </div>
+      </article>
+    </section>
+
+    <!-- Section 02: Engineering Projects -->
+    <section id="projects" class="section reveal">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="section-idx">02</span>
+          <h2 lang-en>Engineering &amp; Systems Projects</h2>
+          <h2 lang-zh>核心工程与数据系统项目</h2>
+        </div>
+        <span class="section-note" lang-en>End-to-End Pipelines · Statistical Attribution · Distributed Data</span>
+        <span class="section-note" lang-zh>全链路评测 · 误差归因 · 分布式大数据调优</span>
+      </div>
+
+      <div class="project-stack">
+
+        <!-- Project 1: Voice Agent Eval & Hybrid Router -->
+        <article class="project-card">
+          <div class="project-top">
+            <div>
+              <h3 lang-en>Voice Agent Eval: Cascaded Voice Assistant, Error Attribution &amp; Edge-First Hybrid Routing</h3>
+              <h3 lang-zh>语音对话 Agent 全链路评测、误差归因与「端侧优先、云端兜底」置信度混合路由</h3>
+            </div>
+            <span class="project-date">Nov 2026</span>
+          </div>
+          <div class="tech-line">Python · faster-whisper (CPU int8) · DeepSeek · Gemini 3.8 Flash · Qwen3.8-Omni · edge-tts</div>
+
+          <ul class="project-bullets">
+            <li lang-en>
+              <strong>596-Clip Multi-Noise Benchmark:</strong> Built an end-to-end Chinese tool-calling voice pipeline (weather, reminders, arithmetic, chitchat, adversarial disfluencies) spanning clean TTS, real human recordings, and 5 noise profiles at 10 dB / 0 dB; isolated stage errors via <code>text_oracle</code> and showed 0 dB background speech inflates CER <strong>2.7×</strong> over equal-SNR traffic (13.6% vs. 5.1%).
+            </li>
+            <li lang-zh>
+              <strong>多场景基准与噪声剥离（596 条）：</strong>搭建 <code>faster-whisper (small) → DeepSeek → edge-tts</code> 中文工具调用链路，覆盖 5 类任务 × 干净合成、真人录音及 5 类 10 dB/0 dB 噪声；引入 <code>text_oracle</code> 剥离环节误差，证实 0 dB 背景人声 CER（13.6%）为同信噪比纯车流（5.1%）的 <strong>2.7 倍</strong>。
+            </li>
+
+            <li lang-en>
+              <strong>ASR Attribution &amp; Decoding Guardrails:</strong> Traced <strong>80% (44/55)</strong> of non-babble cascade failures to ASR numeric/homophone confusions via <code>pypinyin</code> (0% LLM schema/argument extraction errors); tuned Whisper <code>initial_prompt</code> v2 + decoding constraints to raise arithmetic tool accuracy from <strong>106/158 to 125/158</strong> (CER 13.9% → 7.7%), cut &gt;10s latency outliers from 15 to 1, and rejected a city lexicon after detecting OOV regression.
+            </li>
+            <li lang-zh>
+              <strong>根因归因与解码防退化优化：</strong>定位级联失败中 <strong>80%（44/55）</strong>源于 ASR 数字与同音字识别错（0% 参数提取错）；设计算式示例 <code>initial_prompt</code> v2 与防重复解码约束，将计算题工具全对由 <strong>106/158 提升至 125/158</strong>（CER 13.9% → 7.7%）、&gt;10s 长尾由 15 条压至 1 条，并识别出城市词表对词表外城市的负迁移而主动剔除。
+            </li>
+
+            <li lang-en>
+              <strong>Word-Level Confidence Hybrid Router:</strong> Evaluated 8 Whisper uncertainty features on 164 core clips and proved via <strong>within-scene AUC</strong> that utterance-level <code>avg_logprob</code> / <code>no_speech_max</code> collapse to noise detectors (0.51–0.59), whereas word-level <code>word_low_frac</code> preserves <strong>0.72–0.78</strong> discrimination; under task-grouped 2-fold CV (λ=0.1), routing <strong>34%</strong> of clips to Gemini lifts accuracy from <strong>91% to 96%</strong> (vs. 2,000-trial random 92.9%, <em>p</em> = 0.00).
+            </li>
+            <li lang-zh>
+              <strong>词级置信度门控混合路由：</strong>在 164 条核心音频上评估 8 项 Whisper 置信度特征，通过<strong>场景内 AUC</strong> 证实句级 <code>avg_logprob</code> / <code>no_speech_max</code> 在同噪声下退化为随机（0.51–0.59），唯独词级低概率占比 <code>word_low_frac</code> 保持 <strong>0.72–0.78</strong> 稳定区分力；按题号二折交叉验证（λ=0.1）下仅路由 <strong>34%</strong> 请求上云即将样本外准确率从 <strong>91% 提至 96%</strong>（显著优于 2,000 次盲抽均值 92.9%，<em>p</em> = 0.00）。
+            </li>
+          </ul>
+
+          <div class="mini-table-wrap">
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th><span lang-en>Architecture (164 Core Clips)</span><span lang-zh>方案对比（同口径 164 条核心音频）</span></th>
+                  <th><span lang-en>Cloud Offload</span><span lang-zh>音频上云占比</span></th>
+                  <th><span lang-en>Tool Exact Acc.</span><span lang-zh>工具全对率</span></th>
+                  <th><span lang-en>Mean / P90 Latency</span><span lang-zh>均值 / P90 延迟</span></th>
+                  <th><span lang-en>Gemini Spend / 1k</span><span lang-zh>Gemini 成本 / 千次</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Local Whisper-small v2 → DeepSeek</td>
+                  <td>0%</td>
+                  <td>91% (150/164)</td>
+                  <td>5.05s / 7.29s</td>
+                  <td>MYR 0.00</td>
+                </tr>
+                <tr class="highlight-row">
+                  <td><strong>Hybrid Router (<code>word_low_frac</code>, 2-fold OOF λ=0.1)</strong></td>
+                  <td><strong>34% (55/164)</strong></td>
+                  <td><strong>96% (157/164)</strong></td>
+                  <td><strong>6.52s / 9.90s</strong></td>
+                  <td><strong>MYR 1.00 (−66%)</strong></td>
+                </tr>
+                <tr>
+                  <td>Gemini 3.8 Flash (End-to-End Cloud)</td>
+                  <td>100%</td>
+                  <td>98% (160/164)</td>
+                  <td>5.79s / 7.03s</td>
+                  <td>MYR 2.99</td>
+                </tr>
+                <tr>
+                  <td>Qwen3.8-Omni-Flash (End-to-End Cloud)</td>
+                  <td>100%</td>
+                  <td>69% (113/164)</td>
+                  <td>19.38s / 40.79s</td>
+                  <td>—</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="action-row" style="margin-top: 12px;">
+            <a class="btn" href="/papers/Voice_Agent_Eval_Technical_Report.pdf" target="_blank" rel="noopener">
+              <span lang-en>Full Technical Report PDF (11 pages, CN)</span>
+              <span lang-zh>查看完整评测与决策报告 PDF（11 页）</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Projects 2 & 3 Asymmetric Grid -->
+        <div class="project-grid-2">
+          <article class="project-card">
+            <div class="project-top">
+              <h3 lang-en>Melbourne Parking &amp; Traffic Big Data Analytics</h3>
+              <h3 lang-zh>墨尔本路边停车与交通流量大数据分析及 Spark 调优</h3>
+              <span class="project-date">Aug – Sep 2026</span>
+            </div>
+            <div class="tech-line">PySpark · DataFrame API · Spark SQL · Spark UI</div>
+            <ul class="project-bullets">
+              <li lang-en>
+                <strong>8.6 GB Scale Ingestion:</strong> Processed <strong>72.91M</strong> street parking sensor events and <strong>10.96M</strong> traffic volume records in PySpark under strict explicit schema enforcement.
+              </li>
+              <li lang-zh>
+                <strong>大规模显式建模：</strong>基于 PySpark 批量解析 <strong>8.6 GB（7,291 万条停车传感记录与 1,096 万条交通流记录）</strong>，强制显式 Schema 完成类型归一与容错清洗。
+              </li>
+              <li lang-en>
+                <strong>Anomaly Forensics:</strong> Built an audit pipeline isolating <strong>408</strong> exit-before-arrival anomalies, tracing root causes to daylight-saving transitions and upstream date-entry errors.
+              </li>
+              <li lang-zh>
+                <strong>异常审计与根因定位：</strong>构建缺失率与时序逻辑核查流水线，精准剥离 <strong>408 条</strong>“离场早于到达”异常并归因至夏令时切换与录入跨日错误。
+              </li>
+              <li lang-en>
+                <strong>1.9× Physical-Plan Speedup:</strong> Applied Broadcast Join and pre-aggregation before windowing to eliminate redundant scans inspected in Spark UI, cutting 3-run median runtime from <strong>215.7s to 112.8s</strong> (verified bit-exact via <code>exceptAll</code>).
+              </li>
+              <li lang-zh>
+                <strong>Spark UI 物理计划调优（1.9× 提速）：</strong>结合 Broadcast Join 与窗口前预聚合消除重复扫描，3 轮对照中位耗时由 <strong>215.7s 降至 112.8s</strong>，经 <code>exceptAll</code> 双向校验结果完全一致。
+              </li>
+            </ul>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <h3 lang-en>ML Algorithms from Scratch &amp; Survey Modeling</h3>
+              <h3 lang-zh>机器学习底层算法实现与高维问卷预测建模</h3>
+              <span class="project-date">2025 – 2026</span>
+            </div>
+            <div class="tech-line">Python · NumPy · scikit-learn · R · Statistical Modelling</div>
+            <ul class="project-bullets">
+              <li lang-en>
+                <strong>From-Scratch Estimators &amp; Leakage Control:</strong> Implemented scikit-learn-compatible KNN and Ridge Regression (closed-form &amp; gradient descent), paired with gapped block cross-validation, Bootstrap intervals, and nested CV tuning.
+              </li>
+              <li lang-zh>
+                <strong>底层实现与防泄漏评估：</strong>按 scikit-learn 接口从零实现 KNN 与 Ridge 回归（解析解与梯度下降），设计带间隔的分块交叉验证（Gapped Block CV）防止时序泄漏，并结合 Bootstrap 与嵌套交叉验证调参。
+              </li>
+              <li lang-en>
+                <strong>Feature Selection &amp; Multi-Class Modeling:</strong> Built happiness regression and 5-class anxiety classifiers over ~70 survey variables in an in-class Kaggle competition using BIC stepwise selection and systematic model comparison.
+              </li>
+              <li lang-zh>
+                <strong>BIC 特征选择与多分类竞赛：</strong>围绕约 70 维调查特征构建幸福感回归与焦虑程度 5 分类模型，采用 BIC 逐步回归压缩冗余特征并完成多模型横向评测。
+              </li>
+            </ul>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Section 03: Education & Technical Stack -->
+    <section id="education" class="section reveal">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="section-idx">03</span>
+          <h2 lang-en>Education &amp; Technical Capabilities</h2>
+          <h2 lang-zh>教育背景与技术栈</h2>
+        </div>
+        <span class="section-note" lang-en>Academic Training &amp; Tooling</span>
+        <span class="section-note" lang-zh>学术背景与方法论工具箱</span>
+      </div>
+
+      <div class="bottom-grid">
+        <div class="edu-card">
+          <div class="edu-item">
+            <div class="edu-school">
+              <span lang-en>Monash University (QS World #31)</span>
+              <span lang-zh>莫纳什大学 · Monash University (QS #31)</span>
+              <span class="project-date">Feb 2025 – May 2027</span>
+            </div>
+            <div class="edu-degree" lang-en>Master of Data Science · Faculty of Information Technology (Full-English Instruction, Top 10%)</div>
+            <div class="edu-degree" lang-zh>数据科学硕士 · 信息技术学院（全英文授课 · 成绩前 10%）</div>
+            <div class="edu-meta" lang-en>
+              Core Coursework: Machine Learning, Statistical Modelling, Data Processing for Big Data (Apache Spark), Data Wrangling, Data Visualisation, Industry Experience Studio Project.
+            </div>
+            <div class="edu-meta" lang-zh>
+              核心课程：机器学习、统计建模、大数据处理（Apache Spark）、数据清洗与治理、数据可视化、工业界项目实践（FIT5120）。
+            </div>
+          </div>
+
+          <div class="edu-item">
+            <div class="edu-school">
+              <span lang-en>Shandong Youth University of Political Science</span>
+              <span lang-zh>山东青年政治学院</span>
+              <span class="project-date">Sep 2018 – Jun 2022</span>
+            </div>
+            <div class="edu-degree" lang-en>Bachelor of Management in Financial Management (Top 20%)</div>
+            <div class="edu-degree" lang-zh>管理学学士 · 财务管理专业（成绩前 20%）</div>
+          </div>
+        </div>
+
+        <div class="skills-card">
+          <div class="skill-group">
+            <div class="skill-label" lang-en>Voice AI &amp; Agent Evaluation</div>
+            <div class="skill-label" lang-zh>语音 AI 与大模型 Agent 评测</div>
+            <div class="skill-items" lang-en>
+              End-to-end audio LLM benchmarking (Qwen-Omni, Gemini, GPT-Audio, Fun-Audio-Chat), ASR decoding &amp; word-level confidence calibration (<code>faster-whisper</code>, GLM-ASR), native API tool-calling AST evaluation, prompt sensitivity &amp; failure attribution, TTS synthesis (<code>edge-tts</code>).
+            </div>
+            <div class="skill-items" lang-zh>
+              端到端语音大模型评测（Qwen-Omni、Gemini、GPT-Audio、Fun-Audio-Chat）、ASR 解码调优与词级置信度校准（<code>faster-whisper</code>、GLM-ASR）、原生函数调用严格 AST 判分、提示词敏感性与失效归因、TTS 合成链路。
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <div class="skill-label" lang-en>Experimental Design &amp; Statistical ML</div>
+            <div class="skill-label" lang-zh>实验设计、统计推断与机器学习</div>
+            <div class="skill-items" lang-en>
+              Pre-registered paired designs, exact McNemar tests &amp; Holm-Bonferroni familywise control, stratified &amp; cluster bootstrap CIs, Cohen’s κ &amp; confusion-matrix calibration from blind human audits, within-stratum AUC, grouped/nested CV, Python (NumPy, Pandas, scikit-learn), R.
+            </div>
+            <div class="skill-items" lang-zh>
+              预指定配对实验设计、精确 McNemar 检验与 Holm 多重比较校正、分层 Bootstrap 置信区间、双人盲审 Cohen’s κ 与混淆矩阵校准、场景内 AUC、分组/嵌套交叉验证、Python（NumPy、Pandas、scikit-learn）、R。
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <div class="skill-label" lang-en>Data Engineering &amp; Systems</div>
+            <div class="skill-label" lang-zh>大数据工程与开发工具</div>
+            <div class="skill-items" lang-en>
+              PySpark (DataFrame API, Spark SQL, Spark UI physical-plan optimization), SQL, PostgreSQL, Linux, Docker, Git / GitHub, LaTeX. Bilingual in Mandarin Chinese (Native) and English (Full-English M.S. working proficiency).
+            </div>
+            <div class="skill-items" lang-zh>
+              PySpark（DataFrame API、Spark SQL、Spark UI 物理执行计划调优）、SQL、PostgreSQL、Linux、Docker、Git / GitHub、LaTeX；中文（母语）、英语（全英文硕士授课，流利工作语言）。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        <span>© 2026 Yuxuan Geng (耿宇轩)</span> ·
+        <span lang-en>Updated Nov 2026</span>
+        <span lang-zh>更新于 2026 年 11 月</span>
+      </div>
+      <div>
+        <a href="mailto:ygen0016@student.monash.edu">Monash Email</a> ·
+        <a href="mailto:ygen0018@gmail.com">Gmail</a> ·
+        <a href="https://github.com/ygen0018-sketch" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    function setLang(lang) {
+      var valid = (lang === 'zh') ? 'zh' : 'en';
+      document.documentElement.setAttribute('data-lang', valid);
+      document.documentElement.setAttribute('lang', valid === 'zh' ? 'zh-CN' : 'en');
+      document.getElementById('btn-en').setAttribute('aria-pressed', valid === 'en' ? 'true' : 'false');
+      document.getElementById('btn-zh').setAttribute('aria-pressed', valid === 'zh' ? 'true' : 'false');
+      try { localStorage.setItem('yg_lang', valid); } catch (e) {}
+    }
+
+    (function initLang() {
+      var params = new URLSearchParams(window.location.search);
+      var q = params.get('lang');
+      if (q === 'zh' || q === 'en') {
+        setLang(q);
+        return;
+      }
+      try {
+        var saved = localStorage.getItem('yg_lang');
+        if (saved === 'zh' || saved === 'en') {
+          setLang(saved);
+        }
+      } catch (e) {}
+    })();
+
+    function toggleBibtex() {
+      var box = document.getElementById('bibtex-box');
+      box.classList.toggle('open');
+    }
+
+    function copyBibtex() {
+      var text = document.getElementById('bibtex-text').innerText;
+      var btn = document.getElementById('copy-bib-label');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function() {
+          btn.textContent = 'Copied';
+          setTimeout(function() { btn.textContent = 'Copy'; }, 1600);
+        });
+      }
+    }
+
+    (function initReveal() {
+      if (!('IntersectionObserver' in window)) {
+        document.querySelectorAll('.reveal').forEach(function(el) { el.classList.add('visible'); });
+        return;
+      }
+      var obs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.reveal:not(.visible)').forEach(function(el) { obs.observe(el); });
+    })();
+  </script>
+</body>
+</html>
