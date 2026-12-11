@@ -1407,23 +1407,29 @@
 
           <article class="project-card">
             <div class="project-top">
-              <h3 lang-en>ML Algorithms from Scratch &amp; Survey Modeling</h3>
-              <h3 lang-zh>机器学习底层算法实现与高维问卷预测建模</h3>
-              <span class="project-date">2025 – 2026</span>
+              <h3 lang-en>ML Algorithms from Scratch &amp; Model Validation</h3>
+              <h3 lang-zh>机器学习算法从零实现与模型验证</h3>
+              <span class="project-date">Jul – Nov 2025</span>
             </div>
-            <div class="tech-line">Python · NumPy · scikit-learn · R · Statistical Modelling</div>
+            <div class="tech-line">Python · NumPy · scikit-learn · Statistical Validation</div>
             <ul class="project-bullets">
               <li lang-en>
-                <strong>From-Scratch Estimators &amp; Leakage Control:</strong> Implemented scikit-learn-compatible KNN and Ridge Regression (closed-form &amp; gradient descent), paired with gapped block cross-validation, Bootstrap intervals, and nested CV tuning.
+                <strong>From-Scratch Implementations:</strong> Built scikit-learn-compatible KNN (Minkowski distance, inverse-distance weighting), Ridge Regression (gradient descent), and Multinomial Soft/Hard-EM document clustering (log-sum-exp stabilized); matched sklearn KNN identically (weighted max error <strong>&lt; 3e-6</strong>) and closed-form Ridge coefficients within <strong>&lt; 1e-13</strong>.
               </li>
               <li lang-zh>
-                <strong>底层实现与防泄漏评估：</strong>按 scikit-learn 接口从零实现 KNN 与 Ridge 回归（解析解与梯度下降），设计带间隔的分块交叉验证（Gapped Block CV）防止时序泄漏，并结合 Bootstrap 与嵌套交叉验证调参。
+                <strong>算法底层实现：</strong>按 scikit-learn 接口从零实现 KNN（Minkowski 距离、反距离加权）、Ridge 回归（梯度下降）与混合多项式 Soft/Hard-EM 文档聚类（log-sum-exp 数值稳定）；与 sklearn 对照，KNN 预测完全一致（加权最大误差 <strong>&lt; 3e-6</strong>），Ridge 收敛后与解析解系数误差 <strong>&lt; 1e-13</strong>。
               </li>
               <li lang-en>
-                <strong>Feature Selection &amp; Multi-Class Modeling:</strong> Built happiness regression and 5-class anxiety classifiers over ~70 survey variables in an in-class Kaggle competition using BIC stepwise selection and systematic model comparison.
+                <strong>Leakage Control &amp; Nested CV:</strong> Implemented gapped block CV and outer-5 / inner-6 nested CV, quantifying that non-nested tuning (MSE <strong>3279</strong>) underestimates generalization error by <strong>~6%</strong> vs. nested CV (<strong>3474</strong>) with optimal k varying across 11–45; evaluated selection stability via Bootstrap CIs.
               </li>
               <li lang-zh>
-                <strong>BIC 特征选择与多分类竞赛：</strong>围绕约 70 维调查特征构建幸福感回归与焦虑程度 5 分类模型，采用 BIC 逐步回归压缩冗余特征并完成多模型横向评测。
+                <strong>防泄漏与嵌套验证：</strong>实现带间隔（gap）的分块交叉验证与嵌套 CV（外 5 折 / 内 6 折），量化非嵌套选参误差（MSE <strong>3279</strong>）较嵌套 CV（<strong>3474</strong>）低估约 <strong>6%</strong>，且外折最优 k 在 11–45 间波动，结合 Bootstrap 置信区间评估选参稳定性。
+              </li>
+              <li lang-en>
+                <strong>Implicit Regularization Diagnostics:</strong> Traced a boundary-hitting gradient-descent λ (<code>1e-14</code>) to non-convergence at 4,000 iterations inducing early-stopping implicit regularization (λ<sub>eff</sub> ≈ 1/(ηt) = <strong>5e-3</strong>); verified closed-form optimal λ ≈ <strong>3.6e-3</strong> while λ→0 degraded test MSE to <strong>0.245</strong>, refuting “smaller λ is better.”
+              </li>
+              <li lang-zh>
+                <strong>隐式正则化诊断：</strong>发现梯度下降 λ 最优值落在网格边界（<code>1e-14</code>），追查确认系 4000 次迭代未收敛引发提前停止的隐式正则化（等效 λ ≈ 1/(ηt) = <strong>5e-3</strong>）；解析解复核真实最优 λ ≈ <strong>3.6e-3</strong>，而 λ→0 时测试 MSE 升至 <strong>0.245</strong>，证伪“λ 越小越好”。
               </li>
             </ul>
           </article>
@@ -1459,6 +1465,22 @@
             </div>
             <div class="edu-meta" lang-zh>
               核心课程：机器学习、统计建模、大数据处理（Apache Spark）、数据清洗与治理、数据可视化、工业界项目实践（FIT5120）。
+            </div>
+          </div>
+
+          <div class="edu-item">
+            <div class="edu-school">
+              <span lang-en>Nanjing Geilimao Visual Technology Co., Ltd.</span>
+              <span lang-zh>南京给力猫视觉科技有限公司</span>
+              <span class="project-date">Jun 2022 – Dec 2024</span>
+            </div>
+            <div class="edu-degree" lang-en>Co-Founder · Short-Video Advertising &amp; AIGC Production</div>
+            <div class="edu-degree" lang-zh>联合创始人 · 商业短视频与 AIGC 业务负责人</div>
+            <div class="edu-meta" lang-en>
+              Co-founded a family visual production studio targeting the Douyin commercial short-video wave, managing client scoping through final delivery. Adopted generative video tools (e.g., Hailuo AI) in late 2024 with structured prompt workflows, motivating the pivot to Monash’s M.S. in Data Science.
+            </div>
+            <div class="edu-meta" lang-zh>
+              本科毕业后与家人共同创业，切入抖音信息流及品牌短视频广告赛道，负责客户需求对接、脚本策划、拍摄后期与成片交付全流程；2024 年下半年引入海螺（Hailuo）等 AIGC 视频生成工具优化分镜与素材制作，基于一线 AI 落地体验赴莫纳什大学系统转向 AI 与数据科学方向。
             </div>
           </div>
 
@@ -1513,8 +1535,8 @@
     <footer>
       <div>
         <span>© 2026 Yuxuan Geng (耿宇轩)</span> ·
-        <span lang-en>Updated Nov 2026</span>
-        <span lang-zh>更新于 2026 年 11 月</span>
+        <span lang-en>Updated Dec 2026</span>
+        <span lang-zh>更新于 2026 年 12 月</span>
       </div>
       <div>
         <a href="mailto:ygen0016@student.monash.edu">Monash Email</a> ·
