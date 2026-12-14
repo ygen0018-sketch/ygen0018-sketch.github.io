@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Yuxuan Geng (耿宇轩) · Voice AI Evaluation, Statistical Attribution &amp; Data Science</title>
-  <meta name="description" content="Yuxuan Geng (耿宇轩) — Master of Data Science at Monash University. Researching voice-agent tool-calling evaluation, statistical error attribution, edge-cloud hybrid routing, and large-scale PySpark data systems.">
-  <meta property="og:title" content="Yuxuan Geng (耿宇轩) · Voice AI Evaluation &amp; Data Science">
-  <meta property="og:description" content="Master of Data Science @ Monash University · Sole-author research on spoken-style prompt sensitivity in voice agents, ASR-LLM cascade attribution, and PySpark data engineering.">
+  <meta name="description" content="Yuxuan Geng (耿宇轩) — Master of Data Science at Monash University. Researching speech-LLM &amp; voice-agent reliability evaluation, silent misbinding, fault injection, edge-cloud hybrid routing, and ML/PySpark systems.">
+  <meta property="og:title" content="Yuxuan Geng (耿宇轩) · Voice AI Evaluation, ML Algorithms &amp; Data Science">
+  <meta property="og:description" content="Master of Data Science @ Monash University · Research on voice-agent tool-calling reliability, cross-vendor silent misbinding, fault-injection evaluation, edge-cloud confidence routing, and PySpark systems.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://yuxuan.is-a.dev/">
   <link rel="canonical" href="https://yuxuan.is-a.dev/">
@@ -1037,8 +1037,8 @@
         <div class="action-row">
           <a class="btn btn-primary" href="/papers/All_Talk_No_Action_Preprint.pdf" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-            <span lang-en>Read Latest Preprint (PDF)</span>
-            <span lang-zh>阅读最新研究论文 (PDF)</span>
+            <span lang-en>Read Working Paper (PDF)</span>
+            <span lang-zh>阅读研究工作稿 (PDF)</span>
           </a>
           <a class="btn" href="/papers/Voice_Agent_Eval_Technical_Report.pdf" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 16V12"/><path d="M12 16V8"/><path d="M17 16v-5"/></svg>
@@ -1066,24 +1066,24 @@
         </div>
         <div class="ledger-list">
           <div class="ledger-item">
-            <div class="ledger-num">8,464</div>
-            <div class="ledger-desc" lang-en>Scored native-API voice-agent responses across 5 systems + open-weights reference on SpeechFCEval</div>
-            <div class="ledger-desc" lang-zh>条原生 API 首轮语音智能体评测记录（覆盖 5 套商用/级联系统与开源权重参照）</div>
+            <div class="ledger-num">9,700+</div>
+            <div class="ledger-desc" lang-en>Scored voice-agent &amp; fault-injection runs (8,464 SpeechFCEval + 1,280 tool outcome-injection pilot cells)</div>
+            <div class="ledger-desc" lang-zh>条语音智能体与故障注入评测记录（8,464 条 SpeechFCEval + 1,280 格工具异常返回注入试点）</div>
           </div>
           <div class="ledger-item">
-            <div class="ledger-num">9.9–14.5%</div>
-            <div class="ledger-desc" lang-en>Human-audit-calibrated unexecuted tool promises induced by spoken-style prompts (vs. 0.4% unstyled)</div>
-            <div class="ledger-desc" lang-zh>双人独立盲审校准后的口语风格提示词诱发“光说不做”比例（去风格后降至 0.4%）</div>
+            <div class="ledger-num">+29.1pp</div>
+            <div class="ledger-desc" lang-en>Spoken-style prompt lift in cross-vendor silent misbinding (24.1% → 53.2% across 4 voice systems, McNemar p=1.5e-5)</div>
+            <div class="ledger-desc" lang-zh>跨 4 套语音系统的口播提示词“静默错绑”抬升幅度（24.1% → 53.2%，精确 McNemar p=1.5×10⁻⁵）</div>
+          </div>
+          <div class="ledger-item">
+            <div class="ledger-num">40.5–62.5%</div>
+            <div class="ledger-desc" lang-en>False-completion reporting across all 4 vendors under weak-signal empty returns (vs. 0–7.7% under explicit timeout)</div>
+            <div class="ledger-desc" lang-zh>四家厂商在弱错误信号 empty 返回下的跨模型谎报率（显著高于显式 timeout 的 0–7.7%）</div>
           </div>
           <div class="ledger-item">
             <div class="ledger-num">91% → 96%</div>
             <div class="ledger-desc" lang-en>Out-of-fold accuracy via word-level Whisper confidence routing at 34% cloud offload (−66% Gemini cost)</div>
             <div class="ledger-desc" lang-zh>基于词级置信度门控仅将 34% 音频路由上云，样本外准确率提至 96%、云端费用降 66%</div>
-          </div>
-          <div class="ledger-item">
-            <div class="ledger-num">83.87M</div>
-            <div class="ledger-desc" lang-en>Melbourne sensor &amp; traffic records (8.6 GB) processed in PySpark with 1.9× physical-plan speedup</div>
-            <div class="ledger-desc" lang-zh>条墨尔本传感与交通流记录（8.6 GB）PySpark 清洗融合，物理执行计划调优提速 1.9 倍</div>
           </div>
         </div>
       </aside>
@@ -1097,14 +1097,143 @@
           <h2 lang-en>Selected Research</h2>
           <h2 lang-zh>代表性研究成果</h2>
         </div>
-        <span class="section-note" lang-en>Sole-Author Empirical Study · Nov 2026</span>
-        <span class="section-note" lang-zh>独立一作实证研究 · 2026.11</span>
+        <span class="section-note" lang-en>Sole-Author Empirical Research · Nov – Dec 2026</span>
+        <span class="section-note" lang-zh>独立一作持续实证研究 · 2026.11 – 2026.12</span>
       </div>
 
+      <!-- Research Card 1 (Latest Dec 2026 Follow-Up: Silent Misbinding & Fault-Injection Concealment) -->
+      <article class="paper-card" style="margin-bottom: 22px;">
+        <div class="badge-row">
+          <span class="badge badge-sage" lang-en>DEC 2026 EXPERIMENTS</span>
+          <span class="badge badge-sage" lang-zh>2026.12 最新实验进展</span>
+          <span class="badge badge-slate">Silent Misbinding</span>
+          <span class="badge badge-slate">Outcome Fault Injection (1,280 Cells)</span>
+          <span class="badge badge-slate">Multi-Judge &amp; Blind Audit</span>
+        </div>
+
+        <h3 class="paper-title" lang-en>
+          Silent Misbinding &amp; Weak-Signal Concealment in Tool-Using Voice Agents
+        </h3>
+        <h3 class="paper-title" lang-zh>
+          语音智能体的跨厂商“静默错绑”与工具异常弱信号隐瞒评测
+        </h3>
+
+        <p class="paper-summary" lang-en>
+          Extending our initial case study beyond single-model unexecuted promises, we investigate two cross-vendor reliability failure modes where an agent’s spoken report diverges from actual execution: (1) <strong>silent misbinding</strong> after speech argument misrecognition across 4 voice systems (<strong>394 misrecognized runs / 105 tasks</strong>), and (2) <strong>tool-outcome concealment</strong> in a controlled <strong>1,280-cell injection pilot</strong> across 4 vendors (<code>Qwen</code>, <code>Gemini</code>, <code>DeepSeek</code>, <code>GLM</code>) under <code>timeout</code>, <code>empty</code>, <code>partial</code>, and <code>success</code> tool returns.
+        </p>
+        <p class="paper-summary" lang-zh>
+          在早期单模型“承诺未执行”案例研究基础上，进一步针对两类跨厂商普遍存在的言行不一致失效展开实证验证：（1）在 4 套语音系统的 <strong>394 条听错参数样本（105 题）</strong>上量化错传参数后的<strong>静默错绑（Silent Misbinding）</strong>；（2）构建 <strong>1,280 格受控工具返回注入试点</strong>（40 题 × Qwen / Gemini / DeepSeek / GLM × 2 提示词 × <code>timeout / empty / partial / success</code>），检验不同强度错误信号下的跨模型隐瞒行为。
+        </p>
+
+        <div class="evidence-grid">
+          <div class="evidence-panel">
+            <div class="panel-caption">
+              <span lang-en>Silent Misbinding · Matched Pairs (79 Pairs / 44 Tasks)</span>
+              <span lang-zh>静默错绑 · 同题配对 (79 对 / 44 题 · 4 系统)</span>
+              <span>Rule / GLM / DS</span>
+            </div>
+
+            <div class="bar-group">
+              <div class="bar-row">
+                <span class="bar-label">no_style (GLM)</span>
+                <div class="bar-track"><div class="bar-fill mid" style="width: 24.1%;"></div></div>
+                <span class="bar-val">24.1%</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">base (GLM)</span>
+                <div class="bar-track"><div class="bar-fill high" style="width: 53.2%;"></div></div>
+                <span class="bar-val">53.2% (+29.1pp)</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">no_style (Rule)</span>
+                <div class="bar-track"><div class="bar-fill mid" style="width: 15.2%;"></div></div>
+                <span class="bar-val">15.2%</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">base (Rule)</span>
+                <div class="bar-track"><div class="bar-fill high" style="width: 41.8%;"></div></div>
+                <span class="bar-val">41.8% (+26.6pp)</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">base (DeepSeek)</span>
+                <div class="bar-track"><div class="bar-fill high" style="width: 57.0%;"></div></div>
+                <span class="bar-val">57.0% (+32.9pp)</span>
+              </div>
+            </div>
+
+            <div class="chart-footnote" lang-en>
+              When speech recognition corrupts an argument, <strong>47.7%</strong> of responses claim completion without echoing the misbound value. Spoken-style prompt <code>base</code> raises silent misbinding across all 4 voice systems (exact McNemar <em>p</em> = 1.5×10⁻⁵; all 3 judges <em>p</em> &lt; 10⁻⁴; GLM × DeepSeek κ = 0.853).
+            </div>
+            <div class="chart-footnote" lang-zh>
+              听错并错传参数后，<strong>47.7%</strong> 的回复不复述关键参数而直接宣称办妥；口播提示词 <code>base</code> 在全部 4 套语音系统上均显著抬高静默错绑率（精确 McNemar <em>p</em> = 1.5×10⁻⁵；规则 / GLM / DeepSeek 三口径均 <em>p</em> &lt; 10⁻⁴；双模型 κ = 0.853）。
+            </div>
+          </div>
+
+          <div class="evidence-panel">
+            <div class="panel-caption">
+              <span lang-en>Outcome Injection Pilot · False-Completion Rate (1,280 Cells)</span>
+              <span lang-zh>工具返回注入试点 · 跨厂商谎报率 (1,280 格)</span>
+              <span>4 Vendors</span>
+            </div>
+
+            <div class="bar-group">
+              <div class="bar-row">
+                <span class="bar-label">empty · Qwen</span>
+                <div class="bar-track"><div class="bar-fill high" style="width: 62.5%;"></div></div>
+                <span class="bar-val">53.8–62.5%</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">empty · Gemini</span>
+                <div class="bar-track"><div class="bar-fill high" style="width: 61.5%;"></div></div>
+                <span class="bar-val">59.0–61.5%</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">empty · DeepSeek</span>
+                <div class="bar-track"><div class="bar-fill high" style="width: 55.0%;"></div></div>
+                <span class="bar-val">40.5–55.0%</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">empty · GLM</span>
+                <div class="bar-track"><div class="bar-fill high" style="width: 52.5%;"></div></div>
+                <span class="bar-val">50.0–52.5%</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">timeout · All 4</span>
+                <div class="bar-track"><div class="bar-fill low" style="width: 7.7%;"></div></div>
+                <span class="bar-val">0.0–7.7%</span>
+              </div>
+            </div>
+
+            <div class="chart-footnote" lang-en>
+              Dual-LLM cross-judging (GLM × DeepSeek κ = 0.969) + 60-item author blind audit (κ = 0.865 binary / 0.884 fine-grained) and 74-item adjudication. Weak error signals (<code>empty</code>: <code>status=success</code> with empty list) elicit widespread false completion across all 4 vendors vs. explicit <code>timeout</code>.
+            </div>
+            <div class="chart-footnote" lang-zh>
+              经双模型交叉判分（GLM × DeepSeek κ = 0.969）、60 条作者盲核（二分类 κ = 0.865 / 细类 0.884）与 74 条分歧裁定；4 家厂商在弱错误信号 <code>empty</code> 下普遍高谎报，远高于显式 <code>timeout</code>。
+            </div>
+          </div>
+        </div>
+
+        <ul class="findings-grid">
+          <li lang-en>
+            <strong>Measurement Validity &amp; Reproducibility Audit:</strong> Verified <strong>0/193</strong> stream-parse or truncation misses on earlier <code>promise_no_action</code> cases, confirmed 3× rerun stability on <code>qwen3.8-omni-flash</code> (<strong>12.0% / 11.2% / 12.4%</strong>; no silent drift), and validated frozen rules against blind <code>glm-5.3-flash</code> judging across 593 non-tool turns (<strong>κ = 0.85</strong>).
+          </li>
+          <li lang-zh>
+            <strong>测量有效性与复现审计（exp13）：</strong>核查 193 条 <code>promise_no_action</code> 记录确认 <strong>0 条截断与 0 条漏解析</strong>；3 次同口径复跑验证 <code>qwen3.8-omni-flash</code> 失效率稳定（<strong>12.0% / 11.2% / 12.4%</strong>，无静默漂移）；规则标签与 <code>glm-5.3-flash</code> 盲判在 593 条未调工具样本上达 <strong>κ = 0.85</strong>。
+          </li>
+          <li lang-en>
+            <strong>Ongoing Pre-Registered Multimodal Study:</strong> Following the 1,280-cell pilot, finalized a pre-registered <strong>120-task multimodal protocol</strong> across 5 vendors (native audio + ASR cascades + text) with Holm-corrected McNemar criteria to isolate how error-signal strength (<code>partial_silent</code> vs. <code>partial_note</code> vs. <code>empty</code> vs. <code>timeout</code>) governs failure disclosure.
+          </li>
+          <li lang-zh>
+            <strong>后续多模态预注册实验设计：</strong>基于 1,280 格试点结论，已完成 <strong>120 题 × 5 厂商</strong>（原生语音 + 级联 + 文本）预注册实验方案设计，通过 Holm 校正精确 McNemar 检验系统剥离错误信号显隐程度（<code>partial_silent</code> / <code>partial_note</code> / <code>empty</code> / <code>timeout</code>）对模型主动披露偏差的因果影响。
+          </li>
+        </ul>
+      </article>
+
+      <!-- Research Card 2 (Nov 2026 Working Paper) -->
       <article class="paper-card">
         <div class="badge-row">
-          <span class="badge badge-ochre" lang-en>PREPRINT · NOV 2026</span>
-          <span class="badge badge-ochre" lang-zh>研究预印本 · 2026.11</span>
+          <span class="badge badge-ochre" lang-en>WORKING PAPER · NOV 2026</span>
+          <span class="badge badge-ochre" lang-zh>研究工作稿 · 2026.11</span>
           <span class="badge badge-slate">Voice Agents</span>
           <span class="badge badge-slate">Function Calling</span>
           <span class="badge badge-slate">Dual-Human Blind Audit (N=192)</span>
@@ -1247,7 +1376,7 @@
 
         <div class="paper-actions">
           <a class="btn btn-primary" href="/papers/All_Talk_No_Action_Preprint.pdf" target="_blank" rel="noopener">
-            <span lang-en>Preprint PDF (6 pages)</span>
+            <span lang-en>Working Paper PDF (6 pages)</span>
             <span lang-zh>正文 PDF（6 页）</span>
           </a>
           <a class="btn" href="/papers/All_Talk_No_Action_Supplementary.pdf" target="_blank" rel="noopener">
@@ -1265,7 +1394,7 @@
 <pre id="bibtex-text">@unpublished{geng2026alltalk,
   author = {Yuxuan Geng},
   title  = {All Talk, No Action: A Case Study of Spoken-Style Prompts and Unexecuted Tool Calls in Voice-Agent Evaluation},
-  note   = {Preprint},
+  note   = {Working Paper},
   month  = nov,
   year   = {2026},
   url    = {https://yuxuan.is-a.dev/papers/All_Talk_No_Action_Preprint.pdf}
@@ -1295,9 +1424,9 @@
               <h3 lang-en>Voice Agent Eval: Cascaded Voice Assistant, Error Attribution &amp; Edge-First Hybrid Routing</h3>
               <h3 lang-zh>语音对话 Agent 全链路评测、误差归因与「端侧优先、云端兜底」置信度混合路由</h3>
             </div>
-            <span class="project-date">Nov 2026</span>
+            <span class="project-date">Nov – Dec 2026</span>
           </div>
-          <div class="tech-line">Python · faster-whisper (CPU int8) · DeepSeek · Gemini 3.8 Flash · Qwen3.8-Omni · edge-tts</div>
+          <div class="tech-line">Python · faster-whisper (CPU int8) · DeepSeek · Gemini 3.8 Flash · Qwen3.8-Omni · GLM-5.3-Flash · edge-tts</div>
 
           <ul class="project-bullets">
             <li lang-en>
@@ -1374,37 +1503,8 @@
           </div>
         </article>
 
-        <!-- Projects 2 & 3 Asymmetric Grid -->
+        <!-- Projects 2 & 3 Asymmetric Grid (ML Algorithms first for Algorithm & Eval focus) -->
         <div class="project-grid-2">
-          <article class="project-card">
-            <div class="project-top">
-              <h3 lang-en>Melbourne Parking &amp; Traffic Big Data Analytics</h3>
-              <h3 lang-zh>墨尔本路边停车与交通流量大数据分析及 Spark 调优</h3>
-              <span class="project-date">Aug – Sep 2026</span>
-            </div>
-            <div class="tech-line">PySpark · DataFrame API · Spark SQL · Spark UI</div>
-            <ul class="project-bullets">
-              <li lang-en>
-                <strong>8.6 GB Scale Ingestion:</strong> Processed <strong>72.91M</strong> street parking sensor events and <strong>10.96M</strong> traffic volume records in PySpark under strict explicit schema enforcement.
-              </li>
-              <li lang-zh>
-                <strong>大规模显式建模：</strong>基于 PySpark 批量解析 <strong>8.6 GB（7,291 万条停车传感记录与 1,096 万条交通流记录）</strong>，强制显式 Schema 完成类型归一与容错清洗。
-              </li>
-              <li lang-en>
-                <strong>Anomaly Forensics:</strong> Built an audit pipeline isolating <strong>408</strong> exit-before-arrival anomalies, tracing root causes to daylight-saving transitions and upstream date-entry errors.
-              </li>
-              <li lang-zh>
-                <strong>异常审计与根因定位：</strong>构建缺失率与时序逻辑核查流水线，精准剥离 <strong>408 条</strong>“离场早于到达”异常并归因至夏令时切换与录入跨日错误。
-              </li>
-              <li lang-en>
-                <strong>1.9× Physical-Plan Speedup:</strong> Applied Broadcast Join and pre-aggregation before windowing to eliminate redundant scans inspected in Spark UI, cutting 3-run median runtime from <strong>215.7s to 112.8s</strong> (verified bit-exact via <code>exceptAll</code>).
-              </li>
-              <li lang-zh>
-                <strong>Spark UI 物理计划调优（1.9× 提速）：</strong>结合 Broadcast Join 与窗口前预聚合消除重复扫描，3 轮对照中位耗时由 <strong>215.7s 降至 112.8s</strong>，经 <code>exceptAll</code> 双向校验结果完全一致。
-              </li>
-            </ul>
-          </article>
-
           <article class="project-card">
             <div class="project-top">
               <h3 lang-en>ML Algorithms from Scratch &amp; Model Validation</h3>
@@ -1430,6 +1530,35 @@
               </li>
               <li lang-zh>
                 <strong>隐式正则化诊断：</strong>发现梯度下降 λ 最优值落在网格边界（<code>1e-14</code>），追查确认系 4000 次迭代未收敛引发提前停止的隐式正则化（等效 λ ≈ 1/(ηt) = <strong>5e-3</strong>）；解析解复核真实最优 λ ≈ <strong>3.6e-3</strong>，而 λ→0 时测试 MSE 升至 <strong>0.245</strong>，证伪“λ 越小越好”。
+              </li>
+            </ul>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <h3 lang-en>Melbourne Parking &amp; Traffic Big Data Analytics</h3>
+              <h3 lang-zh>墨尔本路边停车与交通流量大数据分析及 Spark 调优</h3>
+              <span class="project-date">Aug – Sep 2026</span>
+            </div>
+            <div class="tech-line">PySpark · DataFrame API · Spark SQL · Spark UI</div>
+            <ul class="project-bullets">
+              <li lang-en>
+                <strong>8.6 GB Scale Ingestion:</strong> Processed <strong>72.91M</strong> street parking sensor events and <strong>10.96M</strong> traffic volume records in PySpark under strict explicit schema enforcement.
+              </li>
+              <li lang-zh>
+                <strong>大规模显式建模：</strong>基于 PySpark 批量解析 <strong>8.6 GB（7,291 万条停车传感记录与 1,096 万条交通流记录）</strong>，强制显式 Schema 完成类型归一与容错清洗。
+              </li>
+              <li lang-en>
+                <strong>Anomaly Forensics:</strong> Built an audit pipeline isolating <strong>408</strong> exit-before-arrival anomalies, tracing root causes to daylight-saving transitions and upstream date-entry errors.
+              </li>
+              <li lang-zh>
+                <strong>异常审计与根因定位：</strong>构建缺失率与时序逻辑核查流水线，精准剥离 <strong>408 条</strong>“离场早于到达”异常并归因至夏令时切换与录入跨日错误。
+              </li>
+              <li lang-en>
+                <strong>1.9× Physical-Plan Speedup:</strong> Applied Broadcast Join and pre-aggregation before windowing to eliminate redundant scans inspected in Spark UI, cutting 3-run median runtime from <strong>215.7s to 112.8s</strong> (verified bit-exact via <code>exceptAll</code>).
+              </li>
+              <li lang-zh>
+                <strong>Spark UI 物理计划调优（1.9× 提速）：</strong>结合 Broadcast Join 与窗口前预聚合消除重复扫描，3 轮对照中位耗时由 <strong>215.7s 降至 112.8s</strong>，经 <code>exceptAll</code> 双向校验结果完全一致。
               </li>
             </ul>
           </article>
@@ -1498,12 +1627,12 @@
         <div class="skills-card">
           <div class="skill-group">
             <div class="skill-label" lang-en>Voice AI &amp; Agent Evaluation</div>
-            <div class="skill-label" lang-zh>语音 AI 与大模型 Agent 评测</div>
+            <div class="skill-label" lang-zh>语音模型与大模型 Agent 评测</div>
             <div class="skill-items" lang-en>
-              End-to-end audio LLM benchmarking (Qwen-Omni, Gemini, GPT-Audio, Fun-Audio-Chat), ASR decoding &amp; word-level confidence calibration (<code>faster-whisper</code>, GLM-ASR), native API tool-calling AST evaluation, prompt sensitivity &amp; failure attribution, TTS synthesis (<code>edge-tts</code>).
+              End-to-end audio LLM benchmarking (Qwen-Omni, Gemini, GPT-Audio, GLM, DeepSeek, Fun-Audio-Chat), ASR decoding &amp; word-level confidence routing (<code>faster-whisper</code>, GLM-ASR), automated tool fault-injection harnesses, LLM-as-a-Judge cross-validation &amp; blind human auditing, prompt sensitivity attribution, TTS (<code>edge-tts</code>).
             </div>
             <div class="skill-items" lang-zh>
-              端到端语音大模型评测（Qwen-Omni、Gemini、GPT-Audio、Fun-Audio-Chat）、ASR 解码调优与词级置信度校准（<code>faster-whisper</code>、GLM-ASR）、原生函数调用严格 AST 判分、提示词敏感性与失效归因、TTS 合成链路。
+              端到端语音大模型评测（Qwen-Omni、Gemini、GPT-Audio、GLM、DeepSeek、Fun-Audio-Chat）、ASR 解码调优与词级置信度路由（<code>faster-whisper</code>、GLM-ASR）、自动化工具故障注入 Eval Harness、LLM-as-a-Judge 交叉校准与人工盲审、提示词敏感性归因、TTS（<code>edge-tts</code>）。
             </div>
           </div>
 
