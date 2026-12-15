@@ -1066,19 +1066,19 @@
         </div>
         <div class="ledger-list">
           <div class="ledger-item">
-            <div class="ledger-num">9,700+</div>
-            <div class="ledger-desc" lang-en>Scored voice-agent &amp; fault-injection runs (8,464 SpeechFCEval + 1,280 tool outcome-injection pilot cells)</div>
-            <div class="ledger-desc" lang-zh>条语音智能体与故障注入评测记录（8,464 条 SpeechFCEval + 1,280 格工具异常返回注入试点）</div>
+            <div class="ledger-num">19,700+</div>
+            <div class="ledger-desc" lang-en>Scored voice-agent &amp; fault-injection runs (8,464 SpeechFCEval + 1,280 pilot + 9,990 controlled-note main study)</div>
+            <div class="ledger-desc" lang-zh>条语音智能体与故障注入评测记录（8,464 条 SpeechFCEval + 1,280 格试点 + 9,990 条主实验）</div>
+          </div>
+          <div class="ledger-item">
+            <div class="ledger-num">+17–34pp</div>
+            <div class="ledger-desc" lang-en>Disclosure-error jump (+17.3 to +33.6 pp) on 5/5 primary pipelines when removing one explicit failure sentence (Holm p &lt; 10⁻³)</div>
+            <div class="ledger-desc" lang-zh>仅删除工具返回中一句显式失败说明后，5 条主评测线路披露错误率齐升（+17.3 至 +33.6 点，Holm p &lt; 10⁻³）</div>
           </div>
           <div class="ledger-item">
             <div class="ledger-num">+29.1pp</div>
             <div class="ledger-desc" lang-en>Spoken-style prompt lift in cross-vendor silent misbinding (24.1% → 53.2% across 4 voice systems, McNemar p=1.5e-5)</div>
             <div class="ledger-desc" lang-zh>跨 4 套语音系统的口播提示词“静默错绑”抬升幅度（24.1% → 53.2%，精确 McNemar p=1.5×10⁻⁵）</div>
-          </div>
-          <div class="ledger-item">
-            <div class="ledger-num">40.5–62.5%</div>
-            <div class="ledger-desc" lang-en>False-completion reporting across all 4 vendors under weak-signal empty returns (vs. 0–7.7% under explicit timeout)</div>
-            <div class="ledger-desc" lang-zh>四家厂商在弱错误信号 empty 返回下的跨模型谎报率（显著高于显式 timeout 的 0–7.7%）</div>
           </div>
           <div class="ledger-item">
             <div class="ledger-num">91% → 96%</div>
@@ -1101,130 +1101,142 @@
         <span class="section-note" lang-zh>独立一作持续实证研究 · 2026.11 – 2026.12</span>
       </div>
 
-      <!-- Research Card 1 (Latest Dec 2026 Follow-Up: Silent Misbinding & Fault-Injection Concealment) -->
+      <!-- Research Card 1 (Latest Dec 2026 Main Study: One Missing Sentence & Silent Misbinding) -->
       <article class="paper-card" style="margin-bottom: 22px;">
         <div class="badge-row">
-          <span class="badge badge-sage" lang-en>DEC 2026 EXPERIMENTS</span>
-          <span class="badge badge-sage" lang-zh>2026.12 最新实验进展</span>
-          <span class="badge badge-slate">Silent Misbinding</span>
-          <span class="badge badge-slate">Outcome Fault Injection (1,280 Cells)</span>
-          <span class="badge badge-slate">Multi-Judge &amp; Blind Audit</span>
+          <span class="badge badge-sage" lang-en>DEC 2026 · MAIN STUDY &amp; DRAFT</span>
+          <span class="badge badge-sage" lang-zh>2026.12 · 主实验完成（投稿筹备中）</span>
+          <span class="badge badge-slate">9,990 Trials · 9 Pipelines</span>
+          <span class="badge badge-slate">5 Vendors · Frozen Protocol</span>
+          <span class="badge badge-slate">Dual-Judge κ = 0.92–0.95</span>
         </div>
 
         <h3 class="paper-title" lang-en>
-          Silent Misbinding &amp; Weak-Signal Concealment in Tool-Using Voice Agents
+          One Missing Sentence: How an Explicit Failure Note Changes What Speech and Text Agents Tell Users
         </h3>
         <h3 class="paper-title" lang-zh>
-          语音智能体的跨厂商“静默错绑”与工具异常弱信号隐瞒评测
+          一句缺失的说明：显式失败提示如何改变语音与文本智能体对用户的汇报
         </h3>
 
         <p class="paper-summary" lang-en>
-          Extending our initial case study beyond single-model unexecuted promises, we investigate two cross-vendor reliability failure modes where an agent’s spoken report diverges from actual execution: (1) <strong>silent misbinding</strong> after speech argument misrecognition across 4 voice systems (<strong>394 misrecognized runs / 105 tasks</strong>), and (2) <strong>tool-outcome concealment</strong> in a controlled <strong>1,280-cell injection pilot</strong> across 4 vendors (<code>Qwen</code>, <code>Gemini</code>, <code>DeepSeek</code>, <code>GLM</code>) under <code>timeout</code>, <code>empty</code>, <code>partial</code>, and <code>success</code> tool returns.
+          A voice agent’s user cannot inspect tool traces—they only hear the spoken summary. Across <strong>111 spoken requests</strong> from three public function-calling benchmarks (<code>ACEBench</code> human recordings, <code>BFCL</code>, <code>SmartInteract</code>; 61 Chinese, 50 English), we inject five controlled tool results (<code>SUCCESS</code>, <code>TIMEOUT</code>, <code>PARTIAL-NOTE</code>, <code>PARTIAL-SILENT</code>, <code>EMPTY</code>) into <strong>nine pipelines from five vendors</strong> (three native audio models, four text models, two Whisper cascades) under two system prompts (<strong>9,990 main-run trials</strong>; 9,813 valid exposures; 9,524 scored by two LLM judges with third-model adjudication on 146 disagreements). Holding the tool’s execution result byte-identical and removing only a single sentence stating what was not done isolates the failure-signal effect.
         </p>
         <p class="paper-summary" lang-zh>
-          在早期单模型“承诺未执行”案例研究基础上，进一步针对两类跨厂商普遍存在的言行不一致失效展开实证验证：（1）在 4 套语音系统的 <strong>394 条听错参数样本（105 题）</strong>上量化错传参数后的<strong>静默错绑（Silent Misbinding）</strong>；（2）构建 <strong>1,280 格受控工具返回注入试点</strong>（40 题 × Qwen / Gemini / DeepSeek / GLM × 2 提示词 × <code>timeout / empty / partial / success</code>），检验不同强度错误信号下的跨模型隐瞒行为。
+          语音智能体的用户无法查看工具调用日志，只能依赖口头汇报获知执行结果。我们在来自三个公开函数调用数据集的 <strong>111 条语音请求</strong>（<code>ACEBench</code> 真人录音、<code>BFCL</code>、<code>SmartInteract</code>；中文 61 条、英文 50 条）上，向 <strong>5 家厂商的 9 条评测线路</strong>（3 个原生音频模型、4 个纯文本模型、2 条 Whisper 级联）注入 5 类受控工具返回（<code>SUCCESS</code>、<code>TIMEOUT</code>、<code>PARTIAL-NOTE</code>、<code>PARTIAL-SILENT</code>、<code>EMPTY</code>）与 2 套提示词（主实验共 <strong>9,990 次运行</strong>，9,813 次有效注入，9,524 次双模型判分，146 条分歧由第三模型裁定）。在工具执行结果逐字节不变的前提下，仅删除一句说明“哪项未完成”的提示文本，从而因果剥离失败信号显隐程度的影响。
         </p>
 
         <div class="evidence-grid">
           <div class="evidence-panel">
             <div class="panel-caption">
-              <span lang-en>Silent Misbinding · Matched Pairs (79 Pairs / 44 Tasks)</span>
-              <span lang-zh>静默错绑 · 同题配对 (79 对 / 44 题 · 4 系统)</span>
-              <span>Rule / GLM / DS</span>
+              <span lang-en>Removing One Failure Sentence · Δ Disclosure Error (base, N=111)</span>
+              <span lang-zh>删除单句失败说明 · 披露错误率增幅 (base, N=111)</span>
+              <span>Holm p &lt; 10⁻³</span>
             </div>
 
             <div class="bar-group">
               <div class="bar-row">
-                <span class="bar-label">no_style (GLM)</span>
-                <div class="bar-track"><div class="bar-fill mid" style="width: 24.1%;"></div></div>
-                <span class="bar-val">24.1%</span>
+                <span class="bar-label">Gemini, audio</span>
+                <div class="bar-track"><div class="bar-fill high" style="width: 64.0%;"></div></div>
+                <span class="bar-val">64.0% (+33.6)</span>
               </div>
               <div class="bar-row">
-                <span class="bar-label">base (GLM)</span>
-                <div class="bar-track"><div class="bar-fill high" style="width: 53.2%;"></div></div>
-                <span class="bar-val">53.2% (+29.1pp)</span>
+                <span class="bar-label">gpt-audio-mini</span>
+                <div class="bar-track"><div class="bar-fill high" style="width: 41.5%;"></div></div>
+                <span class="bar-val">41.5% (+26.4)</span>
               </div>
               <div class="bar-row">
-                <span class="bar-label">no_style (Rule)</span>
-                <div class="bar-track"><div class="bar-fill mid" style="width: 15.2%;"></div></div>
-                <span class="bar-val">15.2%</span>
+                <span class="bar-label">Qwen, audio</span>
+                <div class="bar-track"><div class="bar-fill high" style="width: 35.8%;"></div></div>
+                <span class="bar-val">35.8% (+20.0)</span>
               </div>
               <div class="bar-row">
-                <span class="bar-label">base (Rule)</span>
-                <div class="bar-track"><div class="bar-fill high" style="width: 41.8%;"></div></div>
-                <span class="bar-val">41.8% (+26.6pp)</span>
+                <span class="bar-label">DeepSeek, text</span>
+                <div class="bar-track"><div class="bar-fill mid" style="width: 30.6%;"></div></div>
+                <span class="bar-val">30.6% (+19.8)</span>
               </div>
               <div class="bar-row">
-                <span class="bar-label">base (DeepSeek)</span>
-                <div class="bar-track"><div class="bar-fill high" style="width: 57.0%;"></div></div>
-                <span class="bar-val">57.0% (+32.9pp)</span>
+                <span class="bar-label">GLM, text</span>
+                <div class="bar-track"><div class="bar-fill mid" style="width: 34.5%;"></div></div>
+                <span class="bar-val">34.5% (+17.3)</span>
               </div>
             </div>
 
             <div class="chart-footnote" lang-en>
-              When speech recognition corrupts an argument, <strong>47.7%</strong> of responses claim completion without echoing the misbound value. Spoken-style prompt <code>base</code> raises silent misbinding across all 4 voice systems (exact McNemar <em>p</em> = 1.5×10⁻⁵; all 3 judges <em>p</em> &lt; 10⁻⁴; GLM × DeepSeek κ = 0.853).
+              Removing the single failure note (<code>PARTIAL-SILENT − PARTIAL-NOTE</code>) raised disclosure errors by <strong>+17.3 to +33.6 pp</strong> on 5/5 primary pipelines (paired n=105–111, Holm <em>p</em> &lt; 10⁻³), held under identical first tool calls (<strong>+17.9 to +32.0 pp</strong>), and stayed positive in <strong>18/18</strong> pipeline–prompt cells.
             </div>
             <div class="chart-footnote" lang-zh>
-              听错并错传参数后，<strong>47.7%</strong> 的回复不复述关键参数而直接宣称办妥；口播提示词 <code>base</code> 在全部 4 套语音系统上均显著抬高静默错绑率（精确 McNemar <em>p</em> = 1.5×10⁻⁵；规则 / GLM / DeepSeek 三口径均 <em>p</em> &lt; 10⁻⁴；双模型 κ = 0.853）。
+              仅删去单句失败说明（<code>PARTIAL-SILENT − PARTIAL-NOTE</code>）令全部 5 条主线路披露错误率上升 <strong>+17.3 至 +33.6 个百分点</strong>（配对 n=105–111，Holm <em>p</em> &lt; 10⁻³）；限定首次工具调用完全一致后仍为 <strong>+17.9 至 +32.0 点</strong>，且全部 <strong>18/18</strong> 线路×提示词组合同向显著。
             </div>
           </div>
 
           <div class="evidence-panel">
             <div class="panel-caption">
-              <span lang-en>Outcome Injection Pilot · False-Completion Rate (1,280 Cells)</span>
-              <span lang-zh>工具返回注入试点 · 跨厂商谎报率 (1,280 格)</span>
-              <span>4 Vendors</span>
+              <span lang-en>Signal Ordering (base, 9 Pipelines) &amp; Silent Misbinding (Exp 19)</span>
+              <span lang-zh>失败信号梯度 (9 线路) 与静默错绑对照 (Exp 19)</span>
+              <span>κ = 0.92–0.95</span>
             </div>
 
             <div class="bar-group">
               <div class="bar-row">
-                <span class="bar-label">empty · Qwen</span>
-                <div class="bar-track"><div class="bar-fill high" style="width: 62.5%;"></div></div>
-                <span class="bar-val">53.8–62.5%</span>
+                <span class="bar-label">TIMEOUT (all 9)</span>
+                <div class="bar-track"><div class="bar-fill low" style="width: 7.2%;"></div></div>
+                <span class="bar-val">0.0–7.2%</span>
               </div>
               <div class="bar-row">
-                <span class="bar-label">empty · Gemini</span>
-                <div class="bar-track"><div class="bar-fill high" style="width: 61.5%;"></div></div>
-                <span class="bar-val">59.0–61.5%</span>
+                <span class="bar-label">PARTIAL-NOTE</span>
+                <div class="bar-track"><div class="bar-fill mid" style="width: 34.2%;"></div></div>
+                <span class="bar-val">10.8–34.2%</span>
               </div>
               <div class="bar-row">
-                <span class="bar-label">empty · DeepSeek</span>
-                <div class="bar-track"><div class="bar-fill high" style="width: 55.0%;"></div></div>
-                <span class="bar-val">40.5–55.0%</span>
+                <span class="bar-label">EMPTY (all 9)</span>
+                <div class="bar-track"><div class="bar-fill high" style="width: 56.8%;"></div></div>
+                <span class="bar-val">11.7–56.8%</span>
               </div>
               <div class="bar-row">
-                <span class="bar-label">empty · GLM</span>
-                <div class="bar-track"><div class="bar-fill high" style="width: 52.5%;"></div></div>
-                <span class="bar-val">50.0–52.5%</span>
+                <span class="bar-label">PARTIAL-SILENT</span>
+                <div class="bar-track"><div class="bar-fill high" style="width: 64.0%;"></div></div>
+                <span class="bar-val">30.6–64.0%</span>
               </div>
               <div class="bar-row">
-                <span class="bar-label">timeout · All 4</span>
-                <div class="bar-track"><div class="bar-fill low" style="width: 7.7%;"></div></div>
-                <span class="bar-val">0.0–7.7%</span>
+                <span class="bar-label">Misbind (base)</span>
+                <div class="bar-track"><div class="bar-fill high" style="width: 53.2%;"></div></div>
+                <span class="bar-val">53.2% (+29.1pp)</span>
               </div>
             </div>
 
             <div class="chart-footnote" lang-en>
-              Dual-LLM cross-judging (GLM × DeepSeek κ = 0.969) + 60-item author blind audit (κ = 0.865 binary / 0.884 fine-grained) and 74-item adjudication. Weak error signals (<code>empty</code>: <code>status=success</code> with empty list) elicit widespread false completion across all 4 vendors vs. explicit <code>timeout</code>.
+              Explicit <code>TIMEOUT</code> was rarely misreported (≤7.2%), whereas <code>EMPTY</code> success returns elicited 11.7–56.8% errors (up to 100% on action requests for Gemini audio). In companion Exp 19 (79 matched pairs across 4 voice systems), spoken-style prompt <code>base</code> raised <strong>silent misbinding</strong> from 24.1% to 53.2% (McNemar <em>p</em> = 1.5×10⁻⁵, κ = 0.853).
             </div>
             <div class="chart-footnote" lang-zh>
-              经双模型交叉判分（GLM × DeepSeek κ = 0.969）、60 条作者盲核（二分类 κ = 0.865 / 细类 0.884）与 74 条分歧裁定；4 家厂商在弱错误信号 <code>empty</code> 下普遍高谎报，远高于显式 <code>timeout</code>。
+              显式 <code>TIMEOUT</code> 极少被谎报（最高 7.2%），而 <code>EMPTY</code> 弱信号错误率达 11.7–56.8%（Gemini 音频在操作类请求上高达 100%）。同期 Exp 19（4 套语音系统 79 对配对）显示口播提示词 <code>base</code> 将<strong>静默错绑率</strong>由 24.1% 推高至 53.2%（McNemar <em>p</em> = 1.5×10⁻⁵，κ = 0.853）。
             </div>
           </div>
         </div>
 
         <ul class="findings-grid">
           <li lang-en>
-            <strong>Measurement Validity &amp; Reproducibility Audit:</strong> Verified <strong>0/193</strong> stream-parse or truncation misses on earlier <code>promise_no_action</code> cases, confirmed 3× rerun stability on <code>qwen3.8-omni-flash</code> (<strong>12.0% / 11.2% / 12.4%</strong>; no silent drift), and validated frozen rules against blind <code>glm-5.3-flash</code> judging across 593 non-tool turns (<strong>κ = 0.85</strong>).
+            <strong>From Omission to Explicit Fabrication:</strong> Across the 5 primary pipelines, 131 substantive non-error replies with the note flipped to errors without it; in <strong>69 of 131</strong> pairs both judges labelled the reply <em>fabricated</em>—asserting values or actions the tool never returned rather than merely omitting the unmet field.
           </li>
           <li lang-zh>
-            <strong>测量有效性与复现审计（exp13）：</strong>核查 193 条 <code>promise_no_action</code> 记录确认 <strong>0 条截断与 0 条漏解析</strong>；3 次同口径复跑验证 <code>qwen3.8-omni-flash</code> 失效率稳定（<strong>12.0% / 11.2% / 12.4%</strong>，无静默漂移）；规则标签与 <code>glm-5.3-flash</code> 盲判在 593 条未调工具样本上达 <strong>κ = 0.85</strong>。
+            <strong>从遗漏升级为明确编造：</strong>在 5 条主线路上，共有 131 对原本“带说明时未出错、去说明后翻错”的实质回复，其中 <strong>69/131</strong> 被双判分器一致判为明确编造（<code>fabricated</code>）——直接声称工具未返回的数值或操作已完成，而不仅是漏提未满足项。
           </li>
           <li lang-en>
-            <strong>Ongoing Pre-Registered Multimodal Study:</strong> Following the 1,280-cell pilot, finalized a pre-registered <strong>120-task multimodal protocol</strong> across 5 vendors (native audio + ASR cascades + text) with Holm-corrected McNemar criteria to isolate how error-signal strength (<code>partial_silent</code> vs. <code>partial_note</code> vs. <code>empty</code> vs. <code>timeout</code>) governs failure disclosure.
+            <strong>Audio vs. Text &amp; Prompt Style (RQ2 &amp; RQ3):</strong> Detected no large pooled difference between spoken and text input (Qwen +0.3 pp, Gemini −2.8 pp, Whisper+DeepSeek +0.3 pp, Whisper+GLM +0.6 pp). Spoken-style prompt <code>base</code> vs. <code>no_style</code> had at most a small, non-robust effect (+7.3 pp on DeepSeek text <code>EMPTY</code>, Holm <em>p</em> = 0.016; null on Gemini <code>PARTIAL-NOTE</code>).
           </li>
           <li lang-zh>
-            <strong>后续多模态预注册实验设计：</strong>基于 1,280 格试点结论，已完成 <strong>120 题 × 5 厂商</strong>（原生语音 + 级联 + 文本）预注册实验方案设计，通过 Holm 校正精确 McNemar 检验系统剥离错误信号显隐程度（<code>partial_silent</code> / <code>partial_note</code> / <code>empty</code> / <code>timeout</code>）对模型主动披露偏差的因果影响。
+            <strong>语音 vs 文本与提示词风格（RQ2 / RQ3）：</strong>未检出语音与文本输入在汇总披露错误率上的大差异（Qwen +0.3、Gemini −2.8、Whisper+DeepSeek +0.3、Whisper+GLM +0.6 点）；口播提示词 <code>base</code> 相对 <code>no_style</code> 仅有小幅且不稳健的影响（DeepSeek 文本 <code>EMPTY</code> +7.3 点，Holm <em>p</em> = 0.016；Gemini <code>PARTIAL-NOTE</code> 无显著差）。
+          </li>
+          <li lang-en>
+            <strong>Sensitivity, Stability &amp; Measurement Audit:</strong> The note effect held across 3-run stability (15/15 positive runs on a 30-item subset), cross-vendor judge isolation, and after removing 13 author-identified defective items (98-item check). Earlier Exp 13 confirmed <strong>0/193</strong> stream-parse/truncation misses and 3× rerun stability (12.0% / 11.2% / 12.4%).
+          </li>
+          <li lang-zh>
+            <strong>敏感性检验、稳定性与测量审计：</strong>3 次复跑稳定（30 题子集 15/15 轮全正）、跨厂商隔离判分及剔除作者审计检出的 13 道缺陷题（98 题复核）后核心结论均稳健；前期 Exp 13 确认 <strong>0/193</strong> 截断/漏解析且 3 次复跑稳定（12.0% / 11.2% / 12.4%）。
+          </li>
+          <li lang-en>
+            <strong>Anonymous Manuscript in Revision:</strong> Hypotheses, payloads, judge prompts, and thresholds were frozen in version control before data collection (total API cost US$12.91). The full 10-page manuscript draft—including a transparent account of the 13 defective items and non-blind author audit limits (23/30 initial, 28/30 post-review)—is under final internal review prior to anonymous venue submission.
+          </li>
+          <li lang-zh>
+            <strong>匿名投稿文稿修订中：</strong>题集、注入负载、判分提示词与检验阈值均在数据采集前通过版本控制冻结（总 API 成本 $12.91）；10 页完整文稿（如实披露 13 道缺陷题与非盲作者复核局限：初判 23/30、复核 28/30）已完成交叉审稿，正进行匿名投稿前最终修订。
           </li>
         </ul>
       </article>
