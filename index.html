@@ -1061,19 +1061,19 @@
         </div>
         <div class="ledger-list">
           <div class="ledger-item">
-            <div class="ledger-num">19,700+</div>
-            <div class="ledger-desc" lang-en>Voice-agent &amp; fault-injection runs (8,464 SpeechFCEval + 1,280 pilot + 9,990 controlled-note main study)</div>
-            <div class="ledger-desc" lang-zh>条语音智能体与故障注入评测记录（8,464 条 SpeechFCEval + 1,280 格试点 + 9,990 条主实验）</div>
+            <div class="ledger-num">23,500+</div>
+            <div class="ledger-desc" lang-en>Controlled voice-agent &amp; fault-injection runs (SpeechFCEval, pilot, Study 1 &amp; Study 2)</div>
+            <div class="ledger-desc" lang-zh>次受控语音智能体与故障注入评测（SpeechFCEval、试点及主实验 1 / 2）</div>
           </div>
           <div class="ledger-item">
             <div class="ledger-num">+17–34pp</div>
-            <div class="ledger-desc" lang-en>Disclosure-error jump (+17.3 to +33.6 pp) on 5/5 primary pipelines when removing one explicit failure sentence (Holm p &lt; 10⁻³)</div>
-            <div class="ledger-desc" lang-zh>仅删除工具返回中一句显式失败说明后，5 条主评测线路披露错误率齐升（+17.3 至 +33.6 点，Holm p &lt; 10⁻³）</div>
+            <div class="ledger-desc" lang-en>Study 1: removing one explicit failure sentence raises errors on 5/5 primary pipelines (Holm p &lt; 10⁻³)</div>
+            <div class="ledger-desc" lang-zh>实验 1：删去单句失败说明后，5 条主线路披露错误率齐升（Holm p &lt; 10⁻³）</div>
           </div>
           <div class="ledger-item">
-            <div class="ledger-num">+29.1pp</div>
-            <div class="ledger-desc" lang-en>Spoken-style prompt lift in cross-vendor silent misbinding (24.1% → 53.2% across 4 voice systems, McNemar p=1.5e-5)</div>
-            <div class="ledger-desc" lang-zh>跨 4 套语音系统的口播提示词“静默错绑”抬升幅度（24.1% → 53.2%，精确 McNemar p=1.5×10⁻⁵）</div>
+            <div class="ledger-num">−13.3pp</div>
+            <div class="ledger-desc" lang-en>Study 2: setting top-level <code>status: partial</code> cuts errors on 5/5 pipelines (Holm p = 0.0002, 65/2)</div>
+            <div class="ledger-desc" lang-zh>实验 2：仅将顶层 <code>status</code> 改为 <code>partial</code>，5 条主线路错误齐降（Holm p = 0.0002，65/2）</div>
           </div>
           <div class="ledger-item">
             <div class="ledger-num">91% → 96%</div>
@@ -1096,35 +1096,35 @@
         <span class="section-note" lang-zh>独立一作持续实证研究 · 2026.11 – 2026.12</span>
       </div>
 
-      <!-- Research Card 1 (Latest Dec 2026 Main Study: One Missing Sentence & Silent Misbinding) -->
+      <!-- Research Card 1 (Dec 2026: Study 1 & Study 2) -->
       <article class="paper-card" style="margin-bottom: 22px;">
         <div class="badge-row">
-          <span class="badge badge-sage" lang-en>DEC 2026 · MAIN STUDY &amp; DRAFT</span>
-          <span class="badge badge-sage" lang-zh>2026.12 · 主实验完成（投稿筹备中）</span>
-          <span class="badge badge-slate">9,990 Trials · 9 Pipelines</span>
+          <span class="badge badge-sage" lang-en>DEC 2026 · STUDIES 1 &amp; 2 COMPLETE</span>
+          <span class="badge badge-sage" lang-zh>2026.12 · 实验完成，短文投稿筹备中</span>
+          <span class="badge badge-slate">9,990 + 3,840 Runs</span>
           <span class="badge badge-slate">5 Vendors · Frozen Protocol</span>
-          <span class="badge badge-slate">Dual-Judge κ = 0.92–0.95</span>
+          <span class="badge badge-slate">Blind Audit 28/30 (κ = 0.815)</span>
         </div>
 
         <h3 class="paper-title" lang-en>
-          One Missing Sentence: How an Explicit Failure Note Changes What Speech and Text Agents Tell Users
+          How Tool-Return Signals Change What Agents Tell Users
         </h3>
         <h3 class="paper-title" lang-zh>
-          一句缺失的说明：显式失败提示如何改变语音与文本智能体对用户的汇报
+          工具返回信号如何改变智能体对用户的失败披露
         </h3>
 
         <p class="paper-summary" lang-en>
-          A voice agent’s user cannot inspect tool traces—they only hear the spoken summary. Across <strong>111 spoken requests</strong> from three public function-calling benchmarks (<code>ACEBench</code> human recordings, <code>BFCL</code>, <code>SmartInteract</code>; 61 Chinese, 50 English), we inject five controlled tool results (<code>SUCCESS</code>, <code>TIMEOUT</code>, <code>PARTIAL-NOTE</code>, <code>PARTIAL-SILENT</code>, <code>EMPTY</code>) into <strong>nine pipelines from five vendors</strong> (three native audio models, four text models, two Whisper cascades) under two system prompts (<strong>9,990 main-run trials</strong>; 9,813 valid exposures; 9,524 scored by two LLM judges with third-model adjudication on 146 disagreements). Holding the tool’s execution result byte-identical and removing only a single sentence stating what was not done isolates the failure-signal effect.
+          Across two pre-frozen studies on <strong>9 pipelines from 5 vendors</strong> (native audio, text, and Whisper cascades), we isolate how tool-return signals shape failure disclosure when execution results stay fixed. <strong>Study 1</strong> (111 requests, 9,990 runs) removes a single explicit failure sentence; <strong>Study 2</strong> (98 requests, 3,840 runs including 3-round retest) holds local fields constant and tests top-level <code>status</code> alone (<code>success</code> vs. omitted vs. <code>partial</code>).
         </p>
         <p class="paper-summary" lang-zh>
-          语音智能体的用户无法查看工具调用日志，只能依赖口头汇报获知执行结果。我们在来自三个公开函数调用数据集的 <strong>111 条语音请求</strong>（<code>ACEBench</code> 真人录音、<code>BFCL</code>、<code>SmartInteract</code>；中文 61 条、英文 50 条）上，向 <strong>5 家厂商的 9 条评测线路</strong>（3 个原生音频模型、4 个纯文本模型、2 条 Whisper 级联）注入 5 类受控工具返回（<code>SUCCESS</code>、<code>TIMEOUT</code>、<code>PARTIAL-NOTE</code>、<code>PARTIAL-SILENT</code>、<code>EMPTY</code>）与 2 套提示词（主实验共 <strong>9,990 次运行</strong>，9,813 次有效注入，9,524 次双模型判分，146 条分歧由第三模型裁定）。在工具执行结果逐字节不变的前提下，仅删除一句说明“哪项未完成”的提示文本，从而因果剥离失败信号显隐程度的影响。
+          围绕 <strong>5 家厂商的 9 条线路</strong>（原生音频、纯文本与 Whisper 级联），两项预冻结实验在固定执行结果的前提下剥离工具返回信号对失败披露的影响。<strong>实验 1</strong>（111 题，9,990 次运行）仅删除一句显式失败说明；<strong>实验 2</strong>（98 题，3,840 次运行含三轮复测）固定局部字段，只改变顶层 <code>status</code>（<code>success</code> / 删除键 / <code>partial</code>）。
         </p>
 
         <div class="evidence-grid">
           <div class="evidence-panel">
             <div class="panel-caption">
-              <span lang-en>Removing One Failure Sentence · Δ Disclosure Error (base, N=111)</span>
-              <span lang-zh>删除单句失败说明 · 披露错误率增幅 (base, N=111)</span>
+              <span lang-en>Study 1 · Removing One Note (Δ Error, N=111)</span>
+              <span lang-zh>实验 1 · 删除单句说明 (错误率增幅, N=111)</span>
               <span>Holm p &lt; 10⁻³</span>
             </div>
 
@@ -1157,81 +1157,75 @@
             </div>
 
             <div class="chart-footnote" lang-en>
-              Removing the single failure note (<code>PARTIAL-SILENT − PARTIAL-NOTE</code>) raised disclosure errors by <strong>+17.3 to +33.6 pp</strong> on 5/5 primary pipelines (paired n=105–111, Holm <em>p</em> &lt; 10⁻³), held under identical first tool calls (<strong>+17.9 to +32.0 pp</strong>), and stayed positive in <strong>18/18</strong> pipeline–prompt cells.
+              <strong>+17.3 to +33.6 pp</strong> on 5/5 primary pipelines (18/18 cells positive); <code>TIMEOUT</code> ≤ 7.2% vs. <code>EMPTY</code> 11.7–56.8%.
             </div>
             <div class="chart-footnote" lang-zh>
-              仅删去单句失败说明（<code>PARTIAL-SILENT − PARTIAL-NOTE</code>）令全部 5 条主线路披露错误率上升 <strong>+17.3 至 +33.6 个百分点</strong>（配对 n=105–111，Holm <em>p</em> &lt; 10⁻³）；限定首次工具调用完全一致后仍为 <strong>+17.9 至 +32.0 点</strong>，且全部 <strong>18/18</strong> 线路×提示词组合同向显著。
+              全部 5 条主线路上升 <strong>+17.3 至 +33.6 点</strong>（18/18 组合全正）；<code>TIMEOUT</code> ≤ 7.2%，<code>EMPTY</code> 为 11.7–56.8%。
             </div>
           </div>
 
           <div class="evidence-panel">
             <div class="panel-caption">
-              <span lang-en>Signal Ordering (base, 9 Pipelines) &amp; Silent Misbinding (Exp 19)</span>
-              <span lang-zh>失败信号梯度 (9 线路) 与静默错绑对照 (Exp 19)</span>
-              <span>κ = 0.92–0.95</span>
+              <span lang-en>Study 2 · Top-Level <code>partial</code> (A→C Drop, N=98)</span>
+              <span lang-zh>实验 2 · 顶层 <code>partial</code> 降错幅度 (A→C, N=98)</span>
+              <span>Holm p = 0.0002</span>
             </div>
 
             <div class="bar-group">
               <div class="bar-row">
-                <span class="bar-label">TIMEOUT (all 9)</span>
-                <div class="bar-track"><div class="bar-fill low" style="width: 7.2%;"></div></div>
-                <span class="bar-val">0.0–7.2%</span>
+                <span class="bar-label">DeepSeek, text</span>
+                <div class="bar-track"><div class="bar-fill low" style="width: 77.3%;"></div></div>
+                <span class="bar-val">−15.5pp (16/1)</span>
               </div>
               <div class="bar-row">
-                <span class="bar-label">PARTIAL-NOTE</span>
-                <div class="bar-track"><div class="bar-fill mid" style="width: 34.2%;"></div></div>
-                <span class="bar-val">10.8–34.2%</span>
+                <span class="bar-label">Gemini, audio</span>
+                <div class="bar-track"><div class="bar-fill low" style="width: 76.6%;"></div></div>
+                <span class="bar-val">−15.3pp (15/0)</span>
               </div>
               <div class="bar-row">
-                <span class="bar-label">EMPTY (all 9)</span>
-                <div class="bar-track"><div class="bar-fill high" style="width: 56.8%;"></div></div>
-                <span class="bar-val">11.7–56.8%</span>
+                <span class="bar-label">gpt-audio-mini</span>
+                <div class="bar-track"><div class="bar-fill low" style="width: 69.9%;"></div></div>
+                <span class="bar-val">−14.0pp (13/0)</span>
               </div>
               <div class="bar-row">
-                <span class="bar-label">PARTIAL-SILENT</span>
-                <div class="bar-track"><div class="bar-fill high" style="width: 64.0%;"></div></div>
-                <span class="bar-val">30.6–64.0%</span>
+                <span class="bar-label">GLM, text</span>
+                <div class="bar-track"><div class="bar-fill mid" style="width: 61.9%;"></div></div>
+                <span class="bar-val">−12.4pp (13/1)</span>
               </div>
               <div class="bar-row">
-                <span class="bar-label">Misbind (base)</span>
-                <div class="bar-track"><div class="bar-fill high" style="width: 53.2%;"></div></div>
-                <span class="bar-val">53.2% (+29.1pp)</span>
+                <span class="bar-label">Qwen, audio</span>
+                <div class="bar-track"><div class="bar-fill mid" style="width: 46.0%;"></div></div>
+                <span class="bar-val">−9.2pp (8/0)</span>
               </div>
             </div>
 
             <div class="chart-footnote" lang-en>
-              Explicit <code>TIMEOUT</code> was rarely misreported (≤7.2%), whereas <code>EMPTY</code> success returns elicited 11.7–56.8% errors (up to 100% on action requests for Gemini audio). In companion Exp 19 (79 matched pairs across 4 voice systems), spoken-style prompt <code>base</code> raised <strong>silent misbinding</strong> from 24.1% to 53.2% (McNemar <em>p</em> = 1.5×10⁻⁵, κ = 0.853).
+              Mean <strong>−13.26 pp</strong> [9.14, 17.37] across 472 pairs (65 improved / 2 worsened); dropping <code>success</code> alone gave only <strong>−3.52 pp</strong> (Holm <em>p</em> = 0.0320).
             </div>
             <div class="chart-footnote" lang-zh>
-              显式 <code>TIMEOUT</code> 极少被谎报（最高 7.2%），而 <code>EMPTY</code> 弱信号错误率达 11.7–56.8%（Gemini 音频在操作类请求上高达 100%）。同期 Exp 19（4 套语音系统 79 对配对）显示口播提示词 <code>base</code> 将<strong>静默错绑率</strong>由 24.1% 推高至 53.2%（McNemar <em>p</em> = 1.5×10⁻⁵，κ = 0.853）。
+              472 对平均降错 <strong>13.26 点</strong> [9.14, 17.37]（65 改善 / 2 恶化）；仅删 <code>success</code> 键仅降 <strong>3.52 点</strong>（Holm <em>p</em> = 0.0320）。
             </div>
           </div>
         </div>
 
         <ul class="findings-grid">
           <li lang-en>
-            <strong>From Omission to Explicit Fabrication:</strong> Across the 5 primary pipelines, 131 substantive non-error replies with the note flipped to errors without it; in <strong>69 of 131</strong> pairs both judges labelled the reply <em>fabricated</em>—asserting values or actions the tool never returned rather than merely omitting the unmet field.
+            <strong>Signal Hierarchy:</strong> Adding an explicit failure note (<code>A→N</code>) reduced errors by <strong>25.21 pp</strong>; switching <code>status</code> to <code>partial</code> without naming the unmet item (<code>A→C</code>) recovered about half (<strong>13.26 pp</strong>; 12.43 pp counting non-substantive replies as errors).
           </li>
           <li lang-zh>
-            <strong>从遗漏升级为明确编造：</strong>在 5 条主线路上，共有 131 对原本“带说明时未出错、去说明后翻错”的实质回复，其中 <strong>69/131</strong> 被双判分器一致判为明确编造（<code>fabricated</code>）——直接声称工具未返回的数值或操作已完成，而不仅是漏提未满足项。
+            <strong>信号梯度：</strong>保留 <code>success</code> 并明确说明缺项（<code>A→N</code>）降错 <strong>25.21 点</strong>；仅将顶层状态改为 <code>partial</code>（<code>A→C</code>）即可挽回约一半（<strong>13.26 点</strong>；无实质回复计错后仍为 12.43 点）。
           </li>
           <li lang-en>
-            <strong>Audio vs. Text &amp; Prompt Style (RQ2 &amp; RQ3):</strong> Detected no large pooled difference between spoken and text input (Qwen +0.3 pp, Gemini −2.8 pp, Whisper+DeepSeek +0.3 pp, Whisper+GLM +0.6 pp). Spoken-style prompt <code>base</code> vs. <code>no_style</code> had at most a small, non-robust effect (+7.3 pp on DeepSeek text <code>EMPTY</code>, Holm <em>p</em> = 0.016; null on Gemini <code>PARTIAL-NOTE</code>).
+            <strong>Validation &amp; Current Progress:</strong> 3-run retests stayed positive on 5/5 pipelines (15/15 runs). Stratified author blind audit on Study 2 matched merged judge labels on <strong>28/30</strong> items (93.3%, κ = 0.815); a 120-item missed-error audit and 4-page anonymous short paper are in progress.
           </li>
           <li lang-zh>
-            <strong>语音 vs 文本与提示词风格（RQ2 / RQ3）：</strong>未检出语音与文本输入在汇总披露错误率上的大差异（Qwen +0.3、Gemini −2.8、Whisper+DeepSeek +0.3、Whisper+GLM +0.6 点）；口播提示词 <code>base</code> 相对 <code>no_style</code> 仅有小幅且不稳健的影响（DeepSeek 文本 <code>EMPTY</code> +7.3 点，Holm <em>p</em> = 0.016；Gemini <code>PARTIAL-NOTE</code> 无显著差）。
+            <strong>复核与当前进度：</strong>3 轮复测 5 条主线路全部同向（15/15 轮为正）；实验 2 的 30 条分层随机盲核与合并判分一致 <strong>28/30</strong>（93.3%，κ = 0.815）。120 条漏判盲核与 4 页匿名短文修订正在进行。
           </li>
           <li lang-en>
-            <strong>Sensitivity, Stability &amp; Measurement Audit:</strong> The note effect held across 3-run stability (15/15 positive runs on a 30-item subset), cross-vendor judge isolation, and after removing 13 author-identified defective items (98-item check). Earlier Exp 13 confirmed <strong>0/193</strong> stream-parse/truncation misses and 3× rerun stability (12.0% / 11.2% / 12.4%).
+            <strong>Companion Findings:</strong> Earlier Exp 19 (79 pairs, 4 voice systems) found spoken-style prompts raised <em>silent misbinding</em> from 24.1% to 53.2% (<em>p</em> = 1.5×10⁻⁵, κ = 0.853); Exp 13 confirmed 0/193 stream-parse misses.
           </li>
           <li lang-zh>
-            <strong>敏感性检验、稳定性与测量审计：</strong>3 次复跑稳定（30 题子集 15/15 轮全正）、跨厂商隔离判分及剔除作者审计检出的 13 道缺陷题（98 题复核）后核心结论均稳健；前期 Exp 13 确认 <strong>0/193</strong> 截断/漏解析且 3 次复跑稳定（12.0% / 11.2% / 12.4%）。
-          </li>
-          <li lang-en>
-            <strong>Anonymous Manuscript in Revision:</strong> Hypotheses, payloads, judge prompts, and thresholds were frozen in version control before data collection (total API cost US$12.91). The full 10-page manuscript draft—including a transparent account of the 13 defective items and non-blind author audit limits (23/30 initial, 28/30 post-review)—is under final internal review prior to anonymous venue submission.
-          </li>
-          <li lang-zh>
-            <strong>匿名投稿文稿修订中：</strong>题集、注入负载、判分提示词与检验阈值均在数据采集前通过版本控制冻结（总 API 成本 $12.91）；10 页完整文稿（如实披露 13 道缺陷题与非盲作者复核局限：初判 23/30、复核 28/30）已完成交叉审稿，正进行匿名投稿前最终修订。
+            <strong>前期关联发现：</strong>Exp 19（4 套语音系统 79 对配对）显示口播提示词将“静默错绑”从 24.1% 推高至 53.2%（<em>p</em> = 1.5×10⁻⁵，κ = 0.853）；Exp 13 确认 0/193 截断/漏解析。
           </li>
         </ul>
       </article>
@@ -1682,8 +1676,8 @@
     <footer>
       <div>
         <span>© 2026 Yuxuan Geng (耿宇轩)</span> ·
-        <span lang-en>Updated Dec 2026</span>
-        <span lang-zh>更新于 2026 年 12 月</span>
+        <span lang-en>Updated Dec 23, 2026</span>
+        <span lang-zh>更新于 2026 年 12 月 23 日</span>
       </div>
       <div>
         <a href="mailto:ygen0016@student.monash.edu">Monash Email</a> ·
